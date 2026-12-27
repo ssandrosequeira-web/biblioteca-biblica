@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca de Estudios</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#293342}
+.layout{display:flex;min-height:100vh}
+aside{width:255px;background:#fff;border-right:1px solid #e5e7eb;padding:25px 16px}
+.brand{font-size:20px;font-weight:bold;margin:5px 10px 30px}
+.brand span{color:#a17a43}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:13px 12px;border-radius:8px;color:#475569;cursor:pointer;font-size:14px}
+nav button:hover,nav button.active{background:#f1eee8;color:#876333}
+main{flex:1;padding:35px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
+input{padding:13px;border:1px solid #ddd;border-radius:8px;width:100%;max-width:450px}
+h1{font-size:29px;margin-bottom:8px}
+.subtitle{color:#788393;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:white;border:1px solid #e7e9ed;border-radius:12px;padding:22px;min-height:145px;cursor:pointer}
+.card:hover{border-color:#b99b70;transform:translateY(-2px)}
+.card .emoji{font-size:27px}
+.card h3{font-size:16px;margin:13px 0 7px}
+.card p{font-size:13px;color:#788393;line-height:1.5}
+.panel{background:white;padding:25px;border-radius:12px;margin-top:25px}
+footer{margin-top:35px;color:#9299a4;font-size:12px}
+@media(max-width:700px){
+.layout{display:block}
+aside{width:100%;border-right:0;border-bottom:1px solid #ddd}
+nav{display:grid;grid-template-columns:repeat(2,1fr)}
+main{padding:20px}
+header{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<div class="brand">📚 BIBLIOTECA <span>BÍBLICA</span></div>
+<nav id="menu">
+<button class="active" onclick="show('Inicio',this)">⌂ Inicio</button>
+<button onclick="show('Biblia',this)">📖 Biblia</button>
+<button onclick="show('Devocionales',this)">🙏 Devocionales</button>
+<button onclick="show('Diccionarios',this)">📚 Diccionarios</button>
+<button onclick="show('Comentarios y eruditos',this)">✍️ Comentarios y eruditos</button>
+<button onclick="show('Arqueología e historia',this)">🏺 Arqueología e historia</button>
+<button onclick="show('Mapas y geografía',this)">🗺️ Mapas y geografía</button>
+<button onclick="show('Enciclopedias y documentos',this)">📜 Enciclopedias y documentos</button>
+<button onclick="show('Teología y filosofía',this)">🏛️ Teología y filosofía</button>
+<button onclick="show('Mis investigaciones',this)">📝 Mis investigaciones</button>
+<button onclick="show('Mis notas',this)">⭐ Mis notas</button>
+</nav>
+</aside>
+<main>
+<header>
+<div><strong>Centro de estudios</strong><div style="color:#9299a4;font-size:13px;margin-top:5px">Biblioteca personal de investigación</div></div>
+<input id="search" placeholder="Buscar libros, versículos, temas..." oninput="filterCards()">
+</header>
+<div id="content">
+<h1>Bienvenido a tu biblioteca</h1>
+<p class="subtitle">Un espacio para estudiar, investigar y profundizar.</p>
+<div class="grid" id="cards">
+<div class="card" onclick="openSection('Biblia')"><div class="emoji">📖</div><h3>Biblia</h3><p>Versiones bíblicas y comparación de textos.</p></div>
+<div class="card" onclick="openSection('Devocionales')"><div class="emoji">🙏</div><h3>Devocionales</h3><p>Lecturas, reflexiones y diario espiritual.</p></div>
+<div class="card" onclick="openSection('Diccionarios')"><div class="emoji">📚</div><h3>Diccionarios</h3><p>Hebreo, arameo, griego y conceptos.</p></div>
+<div class="card" onclick="openSection('Comentarios y eruditos')"><div class="emoji">✍️</div><h3>Comentarios y eruditos</h3><p>Estudios, autores y referencias académicas.</p></div>
+<div class="card" onclick="openSection('Arqueología e historia')"><div class="emoji">🏺</div><h3>Arqueología e historia</h3><p>Hallazgos, tablillas, manuscritos y civilizaciones.</p></div>
+<div class="card" onclick="openSection('Mapas y geografía')"><div class="emoji">🗺️</div><h3>Mapas y geografía</h3><p>Lugares, territorios y recorridos bíblicos.</p></div>
+<div class="card" onclick="openSection('Enciclopedias y documentos')"><div class="emoji">📜</div><h3>Enciclopedias y documentos</h3><p>Fuentes históricas y material de consulta.</p></div>
+<div class="card" onclick="openSection('Teología y filosofía')"><div class="emoji">🏛️</div><h3>Teología y filosofía</h3><p>Doctrinas, autores y corrientes de pensamiento.</p></div>
+<div class="card" onclick="openSection('Mis investigaciones')"><div class="emoji">🔎</div><h3>Mis investigaciones</h3><p>Trabajos y proyectos personales.</p></div>
+<div class="card" onclick="openSection('Mis notas')"><div class="emoji">⭐</div><h3>Mis notas</h3><p>Tus apuntes y observaciones.</p></div>
+</div>
+</div>
+<footer>Biblioteca personal de estudios · Versión inicial</footer>
+</main>
+</div>
+<script>
+function show(name,button){
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(button)button.classList.add('active');
+document.getElementById('search').value='';
+if(name==='Inicio'){location.reload();return;}
+document.getElementById('content').innerHTML=
+'<h1>'+name+'</h1><p class="subtitle">Espacio de consulta y estudio de '+name.toLowerCase()+'.</p><div class="panel"><h3>Próximamente</h3><p>En esta sección incorporaremos herramientas, fuentes y documentos de consulta.</p><p>La siguiente etapa permitirá guardar y organizar tu propio material.</p></div>';
+}
+function openSection(name){
+let buttons=[...document.querySelectorAll('nav button')];
+let b=buttons.find(x=>x.textContent.includes(name));
+show(name,b);
+}
+function filterCards(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.textContent.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
