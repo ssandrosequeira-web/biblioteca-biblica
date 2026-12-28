@@ -107,8 +107,7 @@ document.getElementById('content').innerHTML=`
 <div class="dictionary-grid" id="dictionaryGrid">
 ${categories.map((c,i)=>`<article class="dictionary-card" data-search="${(c.title+' '+c.sub+' '+c.desc).toLowerCase()}"><div class="dictionary-art ${c.tone}" aria-hidden="true"><span>${c.symbol}</span></div><div class="dictionary-body"><div class="dictionary-tag">${c.tag}</div><h3>${c.title}</h3><p>${c.sub}</p><button class="dictionary-open" type="button" onclick="openDictionaryCategory(${i})">Explorar categoría →</button></div></article>`).join('')}
 </div>
-<div class="dictionary-resources"><h2>Obras incorporadas</h2><div class="dictionary-resource"><span class="pdf-icon" aria-hidden="true">📕</span><div style="flex:1"><strong>Compendio del Diccionario Teológico del Nuevo Testamento</strong><p>Documento PDF · Categoría: Teología bíblica</p></div><a class="btn" href="${pdf}" target="_blank" rel="noopener" style="text-decoration:none">Abrir PDF ↗</a></div></div>
-;
+<div class="dictionary-resources"><h2>Obras incorporadas</h2><div class="dictionary-resource"><span class="pdf-icon" aria-hidden="true">📕</span><div style="flex:1"><strong>Compendio del Diccionario Teológico del Nuevo Testamento</strong><p>Documento PDF · Categoría: Teología bíblica</p></div><a class="btn" href="${pdf}" target="_blank" rel="noopener" style="text-decoration:none">Abrir PDF ↗</a></div></div>`;
 const search=document.getElementById('dictionarySearch');
 let dictionaryEntries=[];
 search.addEventListener('input',()=>{
