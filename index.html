@@ -379,17 +379,19 @@ const prefix='biblia-note-';
 for(let i=0;i<localStorage.length;i++){
 const key=localStorage.key(i);
 if(!key||!key.startsWith(prefix))continue;
-const match=key.slice(prefix.length).match(/^([A-Z0-9]+)-(\\d+)-(\\d+)$/);
-if(!match)continue;
+const parts=key.slice(prefix.length).split('-');
+if(parts.length!==3)continue;
+const code=parts[0],chapter=Number(parts[1]),verse=Number(parts[2]);
+if(!Number.isInteger(chapter)||!Number.isInteger(verse))continue;
 const value=localStorage.getItem(key)||'';
 if(!value.trim())continue;
-const book=books.find(b=>b[1]===match[1]);
+const book=books.find(b=>b[1]===code);
 if(!book)continue;
-notes.push({book:book[0],code:match[1],chapter:Number(match[2]),verse:Number(match[3]),text:value});
+notes.push({book:book[0],code,chapter,verse,text:value});
 }
 notes.sort((a,b)=>books.findIndex(x=>x[1]===a.code)-books.findIndex(x=>x[1]===b.code)||a.chapter-b.chapter||a.verse-b.verse);
 document.getElementById('content').innerHTML='<h1>Mis notas</h1><p class="subtitle">Tus anotaciones personales guardadas desde el lector bíblico en este dispositivo.</p>'+
-(notes.length?'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px">'+notes.map(n=>'<article class="panel"><div style="font-size:12px;color:#876333;font-weight:bold;margin-bottom:8px">'+escapeHtml(n.book)+' '+n.chapter+':'+n.verse+'</div><p style="white-space:pre-wrap;line-height:1.6;margin:0 0 14px">'+escapeHtml(n.text)+'</p><button class="btn secondary" onclick="openSavedNote(\\''+n.code+'\\','+n.chapter+','+n.verse+')">Abrir versículo</button></article>').join('')+'</div>':'<div class="panel"><h3>Todavía no hay anotaciones</h3><p class="muted">Cuando selecciones un versículo en la sección Biblia y guardes una anotación, aparecerá aquí.</p><button class="btn" onclick="show(\\'Biblia\\')">Ir al lector bíblico</button></div>')+
+(notes.length?'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px">'+notes.map(n=>'<article class="panel"><div style="font-size:12px;color:#876333;font-weight:bold;margin-bottom:8px">'+escapeHtml(n.book)+' '+n.chapter+':'+n.verse+'</div><p style="white-space:pre-wrap;line-height:1.6;margin:0 0 14px">'+escapeHtml(n.text)+'</p><button class="btn secondary" onclick="openSavedNote(&quot;'+n.code+'&quot;,'+n.chapter+','+n.verse+')">Abrir versículo</button></article>').join('')+'</div>':'<div class="panel"><h3>Todavía no hay anotaciones</h3><p class="muted">Cuando selecciones un versículo en la sección Biblia y guardes una anotación, aparecerá aquí.</p><button class="btn" onclick="show(&quot;Biblia&quot;)">Ir al lector bíblico</button></div>')+
 '<p class="muted" style="margin-top:18px">Las notas se almacenan en el navegador de este dispositivo. No se sincronizan automáticamente con otros equipos.</p>';
 }
 async function openSavedNote(book,chapter,verse){
