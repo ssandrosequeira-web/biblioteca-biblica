@@ -59,6 +59,7 @@ let currentBook='GEN',currentChapter=1,currentVerses=[],selectedVerse=null;
 function show(name,button){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');if(name==='Inicio'){location.reload();return;}if(name==='Biblia'){renderBible();return;}if(name==='Cronología de la Biblia'){renderChronology();return;}if(name==='Diccionarios'){renderDictionaries();return;}document.getElementById('content').innerHTML='<h1>'+escapeHtml(name)+'</h1><p class="subtitle">Espacio de consulta y estudio de '+escapeHtml(name.toLowerCase())+'.</p><div class="panel"><h3>Sección en construcción</h3><p class="muted">En esta etapa estamos desarrollando el lector bíblico. Luego incorporaremos fuentes, documentos y herramientas de investigación.</p></div>';}
 function renderDictionaries(){
 const pdf='./Compendio%20del%20Diccionario_th_del_NT.pdf';
+const indexUrl='./diccionario-indice.json';
 const categories=[
 {title:'Hebreo bíblico',sub:'Raíces, alfabeto y palabras del Antiguo Testamento',tag:'LENGUA ORIGINAL',symbol:'א ב ג',tone:'hebrew',desc:'Explorá el vocabulario hebreo y sus raíces.'},
 {title:'Griego koiné',sub:'Términos y expresiones del Nuevo Testamento',tag:'LENGUA ORIGINAL',symbol:'Α Ω λόγος',tone:'greek',desc:'Consultá palabras griegas, transliteración y significado.'},
@@ -100,12 +101,27 @@ document.getElementById('content').innerHTML=`
 <h1>Diccionarios</h1>
 <p class="dictionary-intro">Un centro de consulta para explorar las lenguas originales, los conceptos y el contexto histórico de la Biblia.</p>
 <div class="dictionary-search"><span aria-hidden="true">⌕</span><input id="dictionarySearch" type="search" placeholder="Buscar una categoría o tema..." aria-label="Buscar diccionarios"></div>
+<div class="panel" id="dictionaryIndexStatus" style="margin:0 0 20px"><strong>Buscador del diccionario</strong><p class="muted" style="margin:7px 0 0">La estructura del índice está preparada. Las entradas todavía no se cargaron: primero hay que extraerlas y verificar cada término y su referencia en el documento original.</p></div>
+<div id="dictionaryIndexResults" aria-live="polite"></div>
 <div class="dictionary-grid" id="dictionaryGrid">
 ${categories.map((c,i)=>`<article class="dictionary-card" data-search="${(c.title+' '+c.sub+' '+c.desc).toLowerCase()}"><div class="dictionary-art ${c.tone}" aria-hidden="true"><span>${c.symbol}</span></div><div class="dictionary-body"><div class="dictionary-tag">${c.tag}</div><h3>${c.title}</h3><p>${c.sub}</p><button class="dictionary-open" type="button" onclick="openDictionaryCategory(${i})">Explorar categoría →</button></div></article>`).join('')}
 </div>
 <div class="dictionary-resources"><h2>Obras incorporadas</h2><div class="dictionary-resource"><span class="pdf-icon" aria-hidden="true">📕</span><div style="flex:1"><strong>Compendio del Diccionario Teológico del Nuevo Testamento</strong><p>Documento PDF · Categoría: Teología bíblica</p></div><a class="btn" href="${pdf}" target="_blank" rel="noopener" style="text-decoration:none">Abrir PDF ↗</a></div></div>`;
 const search=document.getElementById('dictionarySearch');
-search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('#dictionaryGrid .dictionary-card').forEach(card=>{card.style.display=card.dataset.search.includes(q)?'':'none';});});
+let dictionaryEntries=[];
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase();
+ document.querySelectorAll('#dictionaryGrid .dictionary-card').forEach(card=>{card.style.display=card.dataset.search.includes(q)?'':'none';});
+ const results=document.getElementById('dictionaryIndexResults');
+ if(!q){results.innerHTML='';return;}
+ const matches=dictionaryEntries.filter(entry=>([entry.term,...(entry.variants||[])].join(' ').toLowerCase()).includes(q)).slice(0,30);
+ results.innerHTML=matches.length?'<h2>Entradas encontradas</h2><div class="grid">'+matches.map(entry=>'<article class="panel"><strong>'+escapeHtml(entry.term)+'</strong><p class="muted">'+escapeHtml(entry.category||'Diccionario')+'</p>'+(entry.reference?'<p class="muted">Referencia: '+escapeHtml(entry.reference)+'</p>':'')+'</article>').join('')+'</div>':'<p class="muted">No hay coincidencias en el índice cargado.</p>';
+});
+fetch(indexUrl).then(response=>{if(!response.ok)throw new Error('Índice no disponible');return response.json();}).then(data=>{
+ dictionaryEntries=Array.isArray(data.entries)?data.entries:[];
+ const status=document.getElementById('dictionaryIndexStatus');
+ if(dictionaryEntries.length){status.innerHTML='<strong>Índice disponible</strong><p class="muted" style="margin:7px 0 0">'+dictionaryEntries.length+' entradas cargadas.</p>';if(search.value)search.dispatchEvent(new Event('input'));}
+}).catch(()=>{document.getElementById('dictionaryIndexStatus').innerHTML='<strong>Índice pendiente</strong><p class="muted" style="margin:7px 0 0">No se pudo cargar el archivo del índice. El PDF original permanece disponible como respaldo.</p>';});
 }
 function openDictionaryCategory(index){
 const categories=[
