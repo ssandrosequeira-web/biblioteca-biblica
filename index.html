@@ -131,8 +131,7 @@ document.getElementById('content').innerHTML=
 '</style>'+
 '<section class="timeline-hero"><small>Recorrido histórico</small><h1>La Biblia en el tiempo</h1><p>Una sola línea de tiempo horizontal, de izquierda a derecha. Desplazate para recorrer acontecimientos, reyes, profetas y etapas de composición de los libros. Cada tarjeta contiene una nota desplegable.</p></section>'+
 '<div class="timeline-controls"><button type="button" onclick="moveTimeline(-650)">← Anterior</button><button type="button" onclick="moveTimeline(650)">Siguiente →</button><button type="button" onclick="zoomTimeline(1.12)">＋ Acercar</button><button type="button" onclick="zoomTimeline(.89)">− Alejar</button><span>Arrastrá la línea o usá la barra inferior para avanzar.</span></div>'+
-'<div class="timeline-ruler-label">Años y acontecimientos · seleccioná un punto para desplegar su resumen</div>'+
-'<div class="timeline-viewport" id="timelineViewport"><div class="timeline-ruler-track" id="timelineRulerTrack">'+rulerMarkers+'</div><div class="timeline-track" id="timelineTrack">'+cards+'</div></div>'+
+'<div class="timeline-viewport" id="timelineViewport"><div class="timeline-track" id="timelineTrack">'+cards+'</div><div class="timeline-ruler-label">Años y acontecimientos · seleccioná un punto para desplegar su resumen</div><div class="timeline-ruler-track" id="timelineRulerTrack">'+rulerMarkers+'</div></div>'+
 '<p class="timeline-footnote"><strong>Criterio histórico:</strong> las fechas son aproximadas cuando así se indica. La fecha de un acontecimiento narrado no equivale necesariamente a la fecha de composición del texto. Las dataciones y las interpretaciones académicas deberán documentarse con bibliografía y fuentes específicas.</p>';
 window.timelineScale=1;
 window.moveTimeline=function(amount){const v=document.getElementById('timelineViewport');if(v)v.scrollBy({left:amount,behavior:'smooth'});};
