@@ -303,7 +303,7 @@ async function loadStudyDocument(){
   const parsed=new DOMParser().parseFromString(html,'text/html');
   const source=parsed.querySelector('.texto');
   if(!source)throw new Error('No se encontró el texto del documento');
-  studyDocParagraphs=source.innerText.split(/\\n+/).map(line=>line.trim()).filter(line=>line.length>25);
+  studyDocParagraphs=source.innerText.split(/\n+/).map(line=>line.trim()).filter(line=>line.length>25);
   studyDocLoaded=true;
   status.textContent='Documento cargado. Escribí una palabra o tema.';
  }catch(error){status.textContent='No se pudo cargar el documento. Podés abrirlo completo desde el enlace.';}
@@ -316,7 +316,7 @@ function searchStudyDocument(){
  const query=input.value.trim();
  results.innerHTML='';
  if(query.length<2){status.textContent='Escribí al menos 2 caracteres para buscar.';return;}
- const normalize=value=>value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+ const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const needle=normalize(query);
  const found=studyDocParagraphs.map(line=>({line,index:normalize(line).indexOf(needle)})).filter(item=>item.index>=0).slice(0,15);
  status.textContent=found.length?found.length+' coincidencias encontradas (máximo 15).':'No se encontraron coincidencias en el documento.';
