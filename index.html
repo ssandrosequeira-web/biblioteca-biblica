@@ -60,9 +60,9 @@ function renderChronology(){
 const allEvents=tracks.flatMap(t=>t.events.map(e=>({...e,topic:t.title})));
 function yearValue(date){
  const d=String(date).toLowerCase();
- const n=d.match(/(\\d{3,4})/);
- if(n){const v=Number(n[1]);return /a\\.?\\s*c\\.?|a\\.\\s*e\\.?\\s*c\\.?/.test(d)?-v:v;}
- const c=d.match(/siglo\\s+(i{1,3}|iv|v?i{0,3}|ix|x)/);
+ const n=d.match(/(\d{3,4})/);
+ if(n){const v=Number(n[1]);return /a\.?\s*c\.?|a\.\s*e\.?\s*c\.?/.test(d)?-v:v;}
+ const c=d.match(/siglo\s+(i{1,3}|iv|v?i{0,3}|ix|x)/);
  if(c){const roman=c[1].toUpperCase();const vals={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10};return -(vals[roman]||8)*100+50;}
  return 0;
 }
