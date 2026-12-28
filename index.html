@@ -20,6 +20,7 @@
 <button onclick="show('Comentarios y eruditos',this)">✍️ Comentarios y eruditos</button>
 <button onclick="show('Arqueología e historia',this)">🏺 Arqueología e historia</button>
 <button onclick="show('Mapas y geografía',this)">🗺️ Mapas y geografía</button>
+<button onclick="show('Cronología de la Biblia',this)">📅 Cronología de la Biblia</button>
 <button onclick="show('Enciclopedias y documentos',this)">📜 Enciclopedias y documentos</button>
 <button onclick="show('Teología y filosofía',this)">🏛️ Teología y filosofía</button>
 <button onclick="show('Mis investigaciones',this)">🔎 Mis investigaciones</button>
@@ -37,6 +38,7 @@
 <div class="card" onclick="show('Comentarios y eruditos')"><div class="emoji">✍️</div><h3>Comentarios y eruditos</h3><p>Estudios, autores y referencias académicas.</p></div>
 <div class="card" onclick="show('Arqueología e historia')"><div class="emoji">🏺</div><h3>Arqueología e historia</h3><p>Hallazgos, tablillas, manuscritos y civilizaciones.</p></div>
 <div class="card" onclick="show('Mapas y geografía')"><div class="emoji">🗺️</div><h3>Mapas y geografía</h3><p>Lugares, territorios y recorridos bíblicos.</p></div>
+<div class="card" onclick="show('Cronología de la Biblia')"><div class="emoji">📅</div><h3>Cronología de la Biblia</h3><p>Historia bíblica, reyes, libros, profetas y fuentes académicas.</p></div>
 <div class="card" onclick="show('Enciclopedias y documentos')"><div class="emoji">📜</div><h3>Enciclopedias y documentos</h3><p>Fuentes históricas y material de consulta.</p></div>
 <div class="card" onclick="show('Teología y filosofía')"><div class="emoji">🏛️</div><h3>Teología y filosofía</h3><p>Doctrinas, autores y corrientes de pensamiento.</p></div>
 <div class="card" onclick="show('Mis investigaciones')"><div class="emoji">🔎</div><h3>Mis investigaciones</h3><p>Trabajos y proyectos personales.</p></div>
@@ -52,7 +54,20 @@ const books=[
 ];
 const versions=[['Biblia en Español Sencillo','bes'],['Palabra de Dios para ti','pddpt'],['Reina-Valera 1909','rv1909'],['Versión Biblia Libre','vbl']];
 let currentBook='GEN',currentChapter=1,currentVerses=[],selectedVerse=null;
-function show(name,button){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');if(name==='Inicio'){location.reload();return;}if(name==='Biblia'){renderBible();return;}document.getElementById('content').innerHTML='<h1>'+escapeHtml(name)+'</h1><p class="subtitle">Espacio de consulta y estudio de '+escapeHtml(name.toLowerCase())+'.</p><div class="panel"><h3>Sección en construcción</h3><p class="muted">En esta etapa estamos desarrollando el lector bíblico. Luego incorporaremos fuentes, documentos y herramientas de investigación.</p></div>';}
+function show(name,button){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');if(name==='Inicio'){location.reload();return;}if(name==='Biblia'){renderBible();return;}if(name==='Cronología de la Biblia'){renderChronology();return;}document.getElementById('content').innerHTML='<h1>'+escapeHtml(name)+'</h1><p class="subtitle">Espacio de consulta y estudio de '+escapeHtml(name.toLowerCase())+'.</p><div class="panel"><h3>Sección en construcción</h3><p class="muted">En esta etapa estamos desarrollando el lector bíblico. Luego incorporaremos fuentes, documentos y herramientas de investigación.</p></div>';}
+
+function renderChronology(){
+document.getElementById('content').innerHTML =
+'<h1>Cronología de la Biblia</h1><p class="subtitle">Un recorrido histórico y académico para estudiar la relación entre acontecimientos, personajes y textos bíblicos.</p>'+
+'<div class="grid">'+
+'<div class="card"><div class="emoji">📜</div><h3>1. Historia bíblica completa</h3><p>Línea de tiempo desde los orígenes y los patriarcas hasta el período del Nuevo Testamento y la iglesia primitiva.</p></div>'+
+'<div class="card"><div class="emoji">👑</div><h3>2. Reyes y gobernantes</h3><p>Reyes de Israel y Judá, gobernantes de otros pueblos, sucesiones y períodos de reinado.</p></div>'+
+'<div class="card"><div class="emoji">📚</div><h3>3. Cronología de los libros bíblicos</h3><p>Fechas estimadas de composición, posibles autores, contexto histórico y orden cronológico.</p></div>'+
+'<div class="card"><div class="emoji">🕊️</div><h3>4. Profetas y acontecimientos</h3><p>Períodos en que vivieron los profetas, sus contemporáneos y el contexto de sus mensajes.</p></div>'+
+'<div class="card"><div class="emoji">🏺</div><h3>5. Fuentes y debates académicos</h3><p>Bibliografía, arqueología, fuentes históricas y distintas propuestas de datación.</p></div>'+
+'</div>'+
+'<div class="panel" style="margin-top:18px"><h3>Criterio de estudio</h3><p class="muted">Las fechas se presentarán como aproximadas cuando corresponda. Se distinguirán los datos con mayor respaldo histórico de las reconstrucciones y propuestas académicas discutidas. Cada tema deberá incluir referencias bíblicas y fuentes consultables.</p></div>';
+}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderBible(){document.getElementById('content').innerHTML=
 '<h1>Lector bíblico</h1><p class="subtitle">Buscá por libro, capítulo o referencia. Seleccioná un versículo para abrir sus herramientas de estudio.</p>'+
