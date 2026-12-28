@@ -75,7 +75,36 @@ const books=[
 ];
 const versions=[['Biblia en Español Sencillo','bes'],['Palabra de Dios para ti','pddpt'],['Reina-Valera 1909','rv1909'],['Versión Biblia Libre','vbl'],['Cantera-Iglesias (lector en preparación)','cantera']];
 let currentBook='GEN',currentChapter=1,currentVerses=[],selectedVerse=null;
-function show(name,button){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');if(name==='Inicio'){location.reload();return;}if(name==='Biblia'){renderBible();return;}if(name==='Devocionales'){renderDevotionals();return;}if(name==='Asistente bíblico'){renderAssistant();return;}if(name==='Cronología de la Biblia'){renderChronology();return;}if(name==='Diccionarios'){renderDictionaries();return;}if(name==='Arqueología e historia'){renderArchaeology();return;}if(name==='Mis notas'){renderMyNotes();return;}document.getElementById('content').innerHTML='<h1>'+escapeHtml(name)+'</h1><p class="subtitle">Espacio de consulta y estudio de '+escapeHtml(name.toLowerCase())+'.</p><div class="panel"><h3>Sección en construcción</h3><p class="muted">En esta etapa estamos desarrollando el lector bíblico. Luego incorporaremos fuentes, documentos y herramientas de investigación.</p></div>';}
+function show(name,button){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');if(name==='Inicio'){location.reload();return;}if(name==='Biblia'){renderBible();return;}if(name==='Devocionales'){renderDevotionals();return;}if(name==='Asistente bíblico'){renderAssistant();return;}if(name==='Cronología de la Biblia'){renderChronology();return;}if(name==='Diccionarios'){renderDictionaries();return;}if(name==='Arqueología e historia'){renderArchaeology();return;}if(name==='Mis notas'){renderMyNotes();return;}if(name==='Comentarios y eruditos'){renderCommentaries();return;}document.getElementById('content').innerHTML='<h1>'+escapeHtml(name)+'</h1><p class="subtitle">Espacio de consulta y estudio de '+escapeHtml(name.toLowerCase())+'.</p><div class="panel"><h3>Sección en construcción</h3><p class="muted">En esta etapa estamos desarrollando el lector bíblico. Luego incorporaremos fuentes, documentos y herramientas de investigación.</p></div>';}
+
+function renderCommentaries(){
+document.getElementById('content').innerHTML=`
+<h1>Comentarios y eruditos</h1>
+<p class="subtitle">Un espacio para consultar interpretaciones, comparar argumentos y distinguir entre el texto bíblico, las opiniones de autores y la investigación académica.</p>
+<section class="panel" style="margin:18px 0">
+<h2>Cómo trabajar con los comentarios</h2>
+<p style="line-height:1.7">Un comentario bíblico propone una explicación de un pasaje. Para estudiarlo con cuidado, conviene identificar qué afirma el autor, qué argumentos presenta, qué fuentes utiliza y qué aspectos siguen siendo discutidos.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px">
+<article class="panel"><h3>1. Texto bíblico</h3><p class="muted">Leer primero el pasaje en su contexto, sin confundir la explicación con el texto de la Escritura.</p></article>
+<article class="panel"><h3>2. Autor y enfoque</h3><p class="muted">Identificar quién escribe, desde qué perspectiva y con qué propósito.</p></article>
+<article class="panel"><h3>3. Argumentos y fuentes</h3><p class="muted">Distinguir datos, citas, interpretaciones y conclusiones del autor.</p></article>
+<article class="panel"><h3>4. Comparación</h3><p class="muted">Contrastar la interpretación con otras posiciones y registrar los puntos de acuerdo o desacuerdo.</p></article>
+</div>
+</section>
+<h2>Material de estudio disponible</h2>
+<article class="panel" style="margin:12px 0;padding:18px">
+<div class="filter-heading">LECTURA DE AUTOR · MATERIAL INDEPENDIENTE</div>
+<h3>El Verdadero Diablo de la Biblia</h3>
+<p class="muted">Autor: Reynaldo Estrada · Documento DOCX</p>
+<p style="line-height:1.7">Este documento se conserva como material independiente para lectura y análisis. Sus planteamientos deben atribuirse a su autor y evaluarse mediante sus argumentos y fuentes; no se presenta como una conclusión académica consensuada ni se incorpora al texto bíblico.</p>
+<a class="btn" href="./prueba.docx" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-top:6px">Abrir documento ↗</a>
+</article>
+<section class="panel" style="margin-top:18px">
+<h2>Estado de la colección</h2>
+<p style="line-height:1.7">Por ahora, el repositorio no contiene comentarios bíblicos académicos identificados como tales. Cuando se incorporen nuevas obras, se podrán organizar por autor, libro bíblico, pasaje, enfoque y bibliografía. No se atribuirán opiniones ni referencias sin verificar el documento original.</p>
+</section>
+`;
+}
 
 let assistantMessages=[];
 function renderAssistant(){
