@@ -609,20 +609,33 @@ return;
 }
 result.textContent='Leyendo el PDF para buscar «'+term+'»…';
 const pages=await loadDictionaryPdfPages((n,total)=>{result.textContent='Preparando el diccionario: leyendo página '+n+' de '+total+'…';});
-const needle=term.toLocaleLowerCase('es');
+const normalized=term.toLocaleLowerCase('es').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+const aliases={
+'dios':['θεός','θεοῦ','θεῷ','θεόν','θεέ','θεοῦς','θεοί','θεῶν','theos'],
+'jesus':['ἰησοῦς','ἰησοῦ','ἰησοῦν','iesous'],
+'cristo':['χριστός','χριστοῦ','χριστῷ','χριστόν','christos'],
+'espiritu':['πνεῦμα','πνεύματος','πνεύματι','pneuma'],
+'amor':['ἀγάπη','ἀγάπης','ἀγάπῃ','agape'],
+'fe':['πίστις','πίστεως','πίστει','pistis'],
+'gracia':['χάρις','χάριτος','χάριτι','charis']
+};
+const needles=[...new Set([term,...(aliases[normalized]||[])].map(x=>x.toLocaleLowerCase('es')))];
 const matches=[];
 for(const item of pages){
 const lower=item.text.toLocaleLowerCase('es');
+for(const needle of needles){
 let at=lower.indexOf(needle);
 while(at!==-1){
 const before=at===0?'':lower[at-1],after=at+needle.length>=lower.length?'':lower[at+needle.length];
-const isWordChar=c=>/[a-záéíóúüñ0-9]/i.test(c);
+const isWordChar=c=>/[\\p{L}0-9]/u.test(c);
 if(!isWordChar(before)&&!isWordChar(after)){
 const from=Math.max(0,at-190),to=Math.min(item.text.length,at+needle.length+260);
-matches.push({page:item.page,snippet:item.text.slice(from,to).trim()});
+matches.push({page:item.page,snippet:item.text.slice(from,to).trim(),matched:needle});
 break;
 }
 at=lower.indexOf(needle,at+needle.length);
+}
+if(matches.length>=8)break;
 }
 if(matches.length>=8)break;
 }
