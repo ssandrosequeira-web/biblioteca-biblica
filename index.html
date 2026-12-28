@@ -609,7 +609,7 @@ return;
 }
 result.textContent='Leyendo el PDF para buscar «'+term+'»…';
 const pages=await loadDictionaryPdfPages((n,total)=>{result.textContent='Preparando el diccionario: leyendo página '+n+' de '+total+'…';});
-const normalized=term.toLocaleLowerCase('es').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+const normalized=term.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const aliases={
 'dios':['θεός','θεοῦ','θεῷ','θεόν','θεέ','θεοῦς','θεοί','θεῶν','theos'],
 'jesus':['ἰησοῦς','ἰησοῦ','ἰησοῦν','iesous'],
@@ -627,7 +627,7 @@ for(const needle of needles){
 let at=lower.indexOf(needle);
 while(at!==-1){
 const before=at===0?'':lower[at-1],after=at+needle.length>=lower.length?'':lower[at+needle.length];
-const isWordChar=c=>/[\\p{L}0-9]/u.test(c);
+const isWordChar=c=>/[\p{L}0-9]/u.test(c);
 if(!isWordChar(before)&&!isWordChar(after)){
 const from=Math.max(0,at-190),to=Math.min(item.text.length,at+needle.length+260);
 matches.push({page:item.page,snippet:item.text.slice(from,to).trim(),matched:needle});
