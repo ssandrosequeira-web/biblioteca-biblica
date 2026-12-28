@@ -1,0 +1,48 @@
+name: Procesar documento de prueba
+
+on:
+  push:
+    paths:
+      - ".github/workflows/leer-prueba-docx.yml"
+      - "prueba.docx"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extraer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar lector DOCX
+        run: pip install python-docx
+      - name: Extraer estructura sin publicar el texto completo
+        run: |
+          python - <<'PY'
+          from docx import Document
+          from pathlib import Path
+          doc = Document("prueba.docx")
+          out = []
+          out.append(f"Parrafos detectados: {len(doc.paragraphs)}")
+          out.append("")
+          for i, p in enumerate(doc.paragraphs, 1):
+              text = " ".join(p.text.split())
+              if not text:
+                  continue
+              style = p.style.name if p.style else "Sin estilo"
+              out.append(f"{i:04d} [{style}] {text}")
+          Path("estructura_prueba.txt").write_text("\n".join(out), encoding="utf-8")
+          print(f"Extraccion completada: {len(doc.paragraphs)} parrafos.")
+          PY
+      - name: Guardar resultado como artefacto privado de la ejecucion
+        uses: actions/upload-artifact@v4
+        with:
+          name: estructura-prueba-docx
+          path: estructura_prueba.txt
+          retention-days: 1
