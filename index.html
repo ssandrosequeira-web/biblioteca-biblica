@@ -57,7 +57,71 @@ const books=[
 const versions=[['Biblia en Español Sencillo','bes'],['Palabra de Dios para ti','pddpt'],['Reina-Valera 1909','rv1909'],['Versión Biblia Libre','vbl'],['Cantera-Iglesias (lector en preparación)','cantera']];
 let currentBook='GEN',currentChapter=1,currentVerses=[],selectedVerse=null;
 function show(name,button){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');if(name==='Inicio'){location.reload();return;}if(name==='Biblia'){renderBible();return;}if(name==='Cronología de la Biblia'){renderChronology();return;}if(name==='Diccionarios'){renderDictionaries();return;}document.getElementById('content').innerHTML='<h1>'+escapeHtml(name)+'</h1><p class="subtitle">Espacio de consulta y estudio de '+escapeHtml(name.toLowerCase())+'.</p><div class="panel"><h3>Sección en construcción</h3><p class="muted">En esta etapa estamos desarrollando el lector bíblico. Luego incorporaremos fuentes, documentos y herramientas de investigación.</p></div>';}
-function renderDictionaries(){const pdf='./Compendio%20del%20Diccionario_th_del_NT.pdf';document.getElementById('content').innerHTML=`<h1>Diccionarios</h1><p class="subtitle">Obras de consulta para estudiar términos, conceptos y vocabulario bíblico.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:20px"><div class="card" style="padding:20px"><div style="font-size:30px;margin-bottom:10px">📚</div><h3 style="margin:0 0 8px">Compendio del Diccionario Teológico del Nuevo Testamento</h3><p class="muted">Documento PDF incorporado a la Biblioteca Bíblica.</p><a class="btn" href="${pdf}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-top:8px">Abrir diccionario en otra pestaña ↗</a></div></div><section class="panel" style="padding:14px"><h2 style="margin:4px 0 12px;font-size:19px">Vista del diccionario</h2><iframe title="Compendio del Diccionario Teológico del Nuevo Testamento" src="${pdf}#view=FitH" style="width:100%;height:75vh;min-height:520px;border:1px solid #e5e7eb;border-radius:8px;background:#fff"></iframe><p class="muted" style="margin:10px 2px 2px">Si el PDF no se visualiza en este recuadro, usá el botón «Abrir diccionario en otra pestaña».</p></section>`;}
+function renderDictionaries(){
+const pdf='./Compendio%20del%20Diccionario_th_del_NT.pdf';
+const categories=[
+{title:'Hebreo bíblico',sub:'Raíces, alfabeto y palabras del Antiguo Testamento',tag:'LENGUA ORIGINAL',symbol:'א ב ג',tone:'hebrew',desc:'Explorá el vocabulario hebreo y sus raíces.'},
+{title:'Griego koiné',sub:'Términos y expresiones del Nuevo Testamento',tag:'LENGUA ORIGINAL',symbol:'Α Ω λόγος',tone:'greek',desc:'Consultá palabras griegas, transliteración y significado.'},
+{title:'Arameo bíblico',sub:'Palabras y expresiones de los textos arameos',tag:'LENGUA ORIGINAL',symbol:'ܐ ܒ ܓ',tone:'aramaic',desc:'Conocé el vocabulario y las expresiones arameas.'},
+{title:'Teología bíblica',sub:'Conceptos, doctrinas y términos teológicos',tag:'ESTUDIO TEMÁTICO',symbol:'✦',tone:'theology',desc:'Reuní conceptos y estudios teológicos en un solo lugar.'},
+{title:'Diccionario bíblico',sub:'Personajes, lugares, objetos y acontecimientos',tag:'OBRA DE CONSULTA',symbol:'⌖',tone:'general',desc:'Encontrá información sobre personas, lugares y hechos bíblicos.'},
+{title:'Historia y cultura',sub:'Pueblos, costumbres, geografía y contexto',tag:'CONTEXTO HISTÓRICO',symbol:'⌂',tone:'history',desc:'Comprendé el mundo histórico y cultural de la Biblia.'}
+];
+document.getElementById('content').innerHTML=`
+<style>
+.dictionary-intro{margin:0 0 20px;color:var(--muted,#777);line-height:1.6}
+.dictionary-search{display:flex;gap:10px;align-items:center;padding:13px 15px;border:1px solid var(--border,#ddd);border-radius:14px;background:var(--card,#fff);margin:18px 0 24px}
+.dictionary-search input{width:100%;border:0;outline:0;background:transparent;color:inherit;font:inherit}
+.dictionary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
+.dictionary-card{overflow:hidden;border:1px solid var(--border,#ddd);border-radius:17px;background:var(--card,#fff);transition:transform .18s,box-shadow .18s}
+.dictionary-card:hover{transform:translateY(-3px);box-shadow:0 9px 24px #00000012}
+.dictionary-art{height:142px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;color:#fff}
+.dictionary-art:before,.dictionary-art:after{content:'';position:absolute;border:1px solid #ffffff55;border-radius:50%;width:175px;height:175px}
+.dictionary-art:after{width:118px;height:118px}
+.dictionary-art span{font-family:Georgia,serif;font-size:35px;letter-spacing:5px;text-shadow:0 2px 12px #0005;z-index:1}
+.dictionary-art.hebrew{background:linear-gradient(135deg,#344b42,#87947a)}
+.dictionary-art.greek{background:linear-gradient(135deg,#253e5a,#6d8ca5)}
+.dictionary-art.aramaic{background:linear-gradient(135deg,#634b36,#b58b60)}
+.dictionary-art.theology{background:linear-gradient(135deg,#4b354e,#987b9b)}
+.dictionary-art.general{background:linear-gradient(135deg,#66502e,#b69a62)}
+.dictionary-art.history{background:linear-gradient(135deg,#394b50,#819b98)}
+.dictionary-body{padding:16px}
+.dictionary-tag{font-size:10px;letter-spacing:1.1px;font-weight:700;color:var(--muted,#777)}
+.dictionary-body h3{margin:7px 0;font-size:18px}
+.dictionary-body p{font-size:13px;line-height:1.5;color:var(--muted,#777);min-height:39px;margin:0 0 13px}
+.dictionary-open{border:0;border-radius:9px;padding:9px 12px;background:var(--accent,#425f50);color:white;font-weight:600;cursor:pointer}
+.dictionary-open:focus-visible{outline:3px solid #8ba99a;outline-offset:2px}
+.dictionary-resources{margin-top:26px}
+.dictionary-resource{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--border,#ddd);border-radius:13px;background:var(--card,#fff)}
+.dictionary-resource .pdf-icon{font-size:26px}
+.dictionary-resource p{margin:4px 0 0;color:var(--muted,#777);font-size:12px}
+@media(max-width:520px){.dictionary-grid{grid-template-columns:1fr 1fr;gap:10px}.dictionary-art{height:112px}.dictionary-art span{font-size:25px}.dictionary-body{padding:12px}.dictionary-body h3{font-size:15px}.dictionary-body p{font-size:12px;min-height:55px}.dictionary-open{font-size:12px;padding:8px}}
+</style>
+<h1>Diccionarios</h1>
+<p class="dictionary-intro">Un centro de consulta para explorar las lenguas originales, los conceptos y el contexto histórico de la Biblia.</p>
+<div class="dictionary-search"><span aria-hidden="true">⌕</span><input id="dictionarySearch" type="search" placeholder="Buscar una categoría o tema..." aria-label="Buscar diccionarios"></div>
+<div class="dictionary-grid" id="dictionaryGrid">
+${categories.map((c,i)=>`<article class="dictionary-card" data-search="${(c.title+' '+c.sub+' '+c.desc).toLowerCase()}"><div class="dictionary-art ${c.tone}" aria-hidden="true"><span>${c.symbol}</span></div><div class="dictionary-body"><div class="dictionary-tag">${c.tag}</div><h3>${c.title}</h3><p>${c.sub}</p><button class="dictionary-open" type="button" onclick="openDictionaryCategory(${i})">Explorar categoría →</button></div></article>`).join('')}
+</div>
+<div class="dictionary-resources"><h2>Obras incorporadas</h2><div class="dictionary-resource"><span class="pdf-icon" aria-hidden="true">📕</span><div style="flex:1"><strong>Compendio del Diccionario Teológico del Nuevo Testamento</strong><p>Documento PDF · Categoría: Teología bíblica</p></div><a class="btn" href="${pdf}" target="_blank" rel="noopener" style="text-decoration:none">Abrir PDF ↗</a></div></div>`;
+const search=document.getElementById('dictionarySearch');
+search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();document.querySelectorAll('#dictionaryGrid .dictionary-card').forEach(card=>{card.style.display=card.dataset.search.includes(q)?'':'none';});});
+}
+function openDictionaryCategory(index){
+const categories=[
+['Hebreo bíblico','Explorá raíces, alfabeto y vocabulario del Antiguo Testamento.'],
+['Griego koiné','Explorá términos, transliteración y expresiones del Nuevo Testamento.'],
+['Arameo bíblico','Consultá palabras y expresiones de los pasajes arameos.'],
+['Teología bíblica','Estudiá conceptos, doctrinas y términos teológicos.'],
+['Diccionario bíblico','Consultá personajes, lugares, objetos y acontecimientos.'],
+['Historia y cultura','Explorá pueblos, costumbres, geografía y contexto histórico.']
+];
+const item=categories[index];if(!item)return;
+const pdf='./Compendio%20del%20Diccionario_th_del_NT.pdf';
+let content=`<button class="btn" type="button" onclick="renderDictionaries()" style="margin-bottom:16px">← Volver a Diccionarios</button><h1>${item[0]}</h1><p class="subtitle">${item[1]}</p>`;
+if(index===3){content+=`<section class="panel" style="padding:18px;margin-top:18px"><h2>Obra disponible</h2><h3>Compendio del Diccionario Teológico del Nuevo Testamento</h3><p class="muted">Documento PDF incorporado a la Biblioteca Bíblica.</p><a class="btn" href="${pdf}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin:8px 0">Abrir diccionario ↗</a><iframe title="Compendio del Diccionario Teológico del Nuevo Testamento" src="${pdf}#view=FitH" style="width:100%;height:75vh;min-height:520px;border:1px solid #ddd;border-radius:8px;background:#fff"></iframe></section>`;}else{content+=`<section class="panel" style="padding:18px;margin-top:18px"><h2>Índice y materiales</h2><p class="muted">Esta categoría está preparada para incorporar diccionarios, índices alfabéticos y referencias. Todavía no hay obras cargadas en este apartado.</p></section>`;}
+document.getElementById('content').innerHTML=content;
+}
 
 function renderChronology(){
 const img='https://espacio-historico-app-production.up.railway.app/assets/salas/';
