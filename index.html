@@ -6,6 +6,24 @@
 <title>Biblioteca Bíblica</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f6f8;color:#293342}.layout{display:flex;min-height:100vh}aside{width:255px;flex-shrink:0;background:#fff;border-right:1px solid #e5e7eb;padding:25px 16px}.brand{font-size:20px;font-weight:bold;margin:5px 10px 30px}.brand span{color:#a17a43}nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:13px 12px;border-radius:8px;color:#475569;cursor:pointer;font-size:14px}nav .menu-link{display:block;width:100%;box-sizing:border-box;text-align:left;text-decoration:none;padding:13px 12px;border-radius:8px;color:#475569;font-size:14px}nav .menu-link:hover{background:#f1eee8;color:#876333}nav button:hover,nav button.active{background:#f1eee8;color:#876333}main{flex:1;padding:30px;min-width:0}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}input,select{padding:11px 12px;border:1px solid #d9dee5;border-radius:8px;background:white;color:#293342;font-size:14px;max-width:100%}h1{font-size:28px;margin:0 0 8px}.subtitle{color:#788393;margin:0 0 25px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}.card,.panel{background:white;border:1px solid #e7e9ed;border-radius:12px;padding:22px}.card{min-height:145px;cursor:pointer}.card:hover{border-color:#b99b70;transform:translateY(-2px)}.card .emoji{font-size:27px}.card h3{font-size:16px;margin:13px 0 7px}.card p{font-size:13px;color:#788393;line-height:1.5}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0}.toolbar select{min-width:150px}.toolbar input{flex:1;min-width:210px}.filter-heading{font-size:12px;font-weight:bold;letter-spacing:1.5px;color:#876333;margin:20px 0 8px}.bible-filters label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:bold;letter-spacing:.7px;color:#788393}.bible-filters select{font-weight:normal;letter-spacing:normal;background:#876333;color:#fff;border:1px solid #876333;border-radius:8px;padding:11px 12px;cursor:pointer}.bible-filters select option{background:#fff;color:#293342}.btn{border:0;border-radius:8px;padding:11px 15px;background:#876333;color:#fff;cursor:pointer}.btn.secondary{background:#eee9e1;color:#654b2c}.reader-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}.reader{background:white;border:1px solid #e7e9ed;border-radius:12px;padding:26px}.reader h2{margin:0 0 6px}.version-label{font-size:12px;color:#7a8492;margin-bottom:20px}.verse{padding:4px 8px;border-radius:6px;line-height:1.35;cursor:pointer;border:1px solid transparent}.verse:hover{background:#f7f4ef}.verse.selected{background:#f1eee8;border-color:#c6ad88}.verse sup{font-size:11px;color:#9a7443;font-weight:bold;margin-right:8px}.study-panel{background:#fff;border:1px solid #e7e9ed;border-radius:12px;padding:20px;position:sticky;top:15px}.study-panel h3{margin:0 0 12px}.muted{color:#788393;font-size:13px;line-height:1.55}.study-panel textarea{width:100%;min-height:110px;border:1px solid #d9dee5;border-radius:8px;padding:10px;font:14px Arial;resize:vertical}.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.compare-col{background:#fff;border:1px solid #e7e9ed;border-radius:10px;padding:18px}.status{padding:12px;background:#f7f4ef;border-radius:8px;color:#70552f;font-size:13px}.hidden{display:none}footer{margin-top:35px;color:#9299a4;font-size:12px}@media(max-width:900px){.reader-layout{grid-template-columns:1fr}.study-panel{position:static}}@media(max-width:700px){.layout{display:block}aside{width:100%;border-right:0;border-bottom:1px solid #ddd}nav{display:grid;grid-template-columns:repeat(2,1fr)}main{padding:18px}header{align-items:flex-start;flex-direction:column}.compare{grid-template-columns:1fr}}
+
+/* Asistente bíblico */
+.assistant-wrap{max-width:920px;margin:0 auto}
+.assistant-hero{background:linear-gradient(135deg,#30291f,#876333);color:#fff;border-radius:16px;padding:24px;margin-bottom:18px}
+.assistant-hero p{color:#eee4d7;line-height:1.6;margin-bottom:0}
+.assistant-chat{background:#fff;border:1px solid #e7e9ed;border-radius:14px;overflow:hidden}
+.assistant-messages{min-height:300px;max-height:55vh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:13px}
+.assistant-msg{max-width:86%;padding:12px 14px;border-radius:13px;line-height:1.6;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant-msg.bot{align-self:flex-start;background:#f3f0eb;color:#293342}
+.assistant-msg.user{align-self:flex-end;background:#876333;color:#fff}
+.assistant-composer{border-top:1px solid #e7e9ed;padding:13px;display:flex;gap:9px;align-items:flex-end}
+.assistant-composer textarea{flex:1;min-height:48px;max-height:130px;resize:vertical;border:1px solid #d9dee5;border-radius:9px;padding:12px;font:14px Arial,sans-serif}
+.assistant-composer button,.assistant-suggestion{border:0;border-radius:9px;background:#876333;color:#fff;padding:12px 16px;cursor:pointer}
+.assistant-suggestion{background:#f1eee8;color:#76562e;padding:9px 12px;font-size:12px}
+.assistant-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.assistant-note{font-size:12px;color:#788393;line-height:1.5;margin-top:12px}
+@media(max-width:600px){.assistant-msg{max-width:95%}.assistant-composer{flex-direction:column}.assistant-composer button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -16,6 +34,7 @@
 <button class="active" onclick="show('Inicio',this)">⌂ Inicio</button>
 <button onclick="show('Biblia',this)">📖 Biblia</button>
 <button onclick="show('Devocionales',this)">🙏 Devocionales</button>
+<button onclick="show('Asistente bíblico',this)">✦ Asistente bíblico</button>
 <button onclick="show('Diccionarios',this)">📚 Diccionarios</button>
 <button onclick="show('Comentarios y eruditos',this)">✍️ Comentarios y eruditos</button>
 <button onclick="show('Arqueología e historia',this)">🏺 Arqueología e historia</button>
@@ -56,7 +75,51 @@ const books=[
 ];
 const versions=[['Biblia en Español Sencillo','bes'],['Palabra de Dios para ti','pddpt'],['Reina-Valera 1909','rv1909'],['Versión Biblia Libre','vbl'],['Cantera-Iglesias (lector en preparación)','cantera']];
 let currentBook='GEN',currentChapter=1,currentVerses=[],selectedVerse=null;
-function show(name,button){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');if(name==='Inicio'){location.reload();return;}if(name==='Biblia'){renderBible();return;}if(name==='Cronología de la Biblia'){renderChronology();return;}if(name==='Diccionarios'){renderDictionaries();return;}if(name==='Arqueología e historia'){renderArchaeology();return;}document.getElementById('content').innerHTML='<h1>'+escapeHtml(name)+'</h1><p class="subtitle">Espacio de consulta y estudio de '+escapeHtml(name.toLowerCase())+'.</p><div class="panel"><h3>Sección en construcción</h3><p class="muted">En esta etapa estamos desarrollando el lector bíblico. Luego incorporaremos fuentes, documentos y herramientas de investigación.</p></div>';}
+function show(name,button){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');if(name==='Inicio'){location.reload();return;}if(name==='Biblia'){renderBible();return;}if(name==='Asistente bíblico'){renderAssistant();return;}if(name==='Cronología de la Biblia'){renderChronology();return;}if(name==='Diccionarios'){renderDictionaries();return;}if(name==='Arqueología e historia'){renderArchaeology();return;}document.getElementById('content').innerHTML='<h1>'+escapeHtml(name)+'</h1><p class="subtitle">Espacio de consulta y estudio de '+escapeHtml(name.toLowerCase())+'.</p><div class="panel"><h3>Sección en construcción</h3><p class="muted">En esta etapa estamos desarrollando el lector bíblico. Luego incorporaremos fuentes, documentos y herramientas de investigación.</p></div>';}
+
+let assistantMessages=[];
+function renderAssistant(){
+assistantMessages=[];
+document.getElementById('content').innerHTML=`
+<div class="assistant-wrap">
+<div class="assistant-hero"><div style="font-size:12px;letter-spacing:1.5px;font-weight:bold;opacity:.8">BIBLIOTECA BÍBLICA</div><h1 style="color:#fff;margin:8px 0">Asistente bíblico</h1><p>Un espacio de ayuda para orientarte en las herramientas de esta Biblioteca, estudiar cómo utilizarlas y preparar devocionales.</p></div>
+<div class="assistant-suggestions">
+<button class="assistant-suggestion" onclick="assistantQuick('¿Cómo puedo preparar un devocional diario?')">Preparar un devocional</button>
+<button class="assistant-suggestion" onclick="assistantQuick('¿Cómo comparo las traducciones bíblicas disponibles?')">Comparar traducciones</button>
+<button class="assistant-suggestion" onclick="assistantQuick('¿Cómo utilizo la sección de arqueología e historia?')">Consultar arqueología</button>
+<button class="assistant-suggestion" onclick="assistantQuick('¿Qué herramientas tiene esta Biblioteca y para qué sirve cada una?')">Conocer la Biblioteca</button>
+</div>
+<div class="assistant-chat">
+<div id="assistantMessages" class="assistant-messages"><div class="assistant-msg bot">Hola. Soy el asistente de la Biblioteca Bíblica. Puedo ayudarte a utilizar sus secciones y herramientas, y orientarte con los devocionales. ¿Qué querés consultar?</div></div>
+<div class="assistant-composer"><textarea id="assistantInput" placeholder="Escribí tu consulta..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAssistantMessage();}"></textarea><button id="assistantSend" onclick="sendAssistantMessage()">Enviar</button></div>
+</div>
+<p class="assistant-note">El asistente está limitado a consultas sobre el funcionamiento y los contenidos de la Biblioteca Bíblica. La conversación no se guarda al cerrar o actualizar la página.</p>
+</div>`;
+}
+function assistantQuick(text){const input=document.getElementById('assistantInput');if(input){input.value=text;sendAssistantMessage();}}
+function addAssistantMessage(text,role){
+const box=document.getElementById('assistantMessages');if(!box)return;
+const item=document.createElement('div');item.className='assistant-msg '+(role==='user'?'user':'bot');item.textContent=text;box.appendChild(item);box.scrollTop=box.scrollHeight;return item;
+}
+async function sendAssistantMessage(){
+const input=document.getElementById('assistantInput'),button=document.getElementById('assistantSend');
+if(!input||!button)return;
+const message=input.value.trim();if(!message)return;
+input.value='';assistantMessages.push({role:'user',content:message});addAssistantMessage(message,'user');
+button.disabled=true;button.textContent='Consultando...';
+const typing=addAssistantMessage('Estoy preparando la respuesta...','bot');
+try{
+const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:assistantMessages.slice(-12)})});
+const data=await response.json().catch(()=>({}));
+if(!response.ok)throw new Error(data.error||'No se pudo conectar con el asistente.');
+const answer=String(data.answer||'No recibí una respuesta.').trim();
+if(typing)typing.textContent=answer;
+assistantMessages.push({role:'assistant',content:answer});
+}catch(error){
+if(typing)typing.textContent=location.hostname.endsWith('github.io')?'La interfaz ya está incorporada, pero falta activar el servidor seguro del asistente. GitHub Pages no ejecuta esta conexión.':'No se pudo conectar con el servidor del asistente. Verificá que esté publicado y configurado con la clave API.';
+}finally{button.disabled=false;button.textContent='Enviar';}
+}
+
 function renderDictionaries(){
 const pdf='./Compendio%20del%20Diccionario_th_del_NT.pdf';
 const indexUrl='./diccionario-indice.json';
