@@ -107,7 +107,39 @@ document.getElementById('content').innerHTML=`
 <div class="dictionary-grid" id="dictionaryGrid">
 ${categories.map((c,i)=>`<article class="dictionary-card" data-search="${(c.title+' '+c.sub+' '+c.desc).toLowerCase()}"><div class="dictionary-art ${c.tone}" aria-hidden="true"><span>${c.symbol}</span></div><div class="dictionary-body"><div class="dictionary-tag">${c.tag}</div><h3>${c.title}</h3><p>${c.sub}</p><button class="dictionary-open" type="button" onclick="openDictionaryCategory(${i})">Explorar categoría →</button></div></article>`).join('')}
 </div>
-<div class="dictionary-resources"><h2>Obras incorporadas</h2><div class="dictionary-resource"><span class="pdf-icon" aria-hidden="true">📕</span><div style="flex:1"><strong>Compendio del Diccionario Teológico del Nuevo Testamento</strong><p>Documento PDF · Categoría: Teología bíblica</p></div><a class="btn" href="${pdf}" target="_blank" rel="noopener" style="text-decoration:none">Abrir PDF ↗</a></div></div>`;
+<div class="dictionary-resources"><h2>Obras incorporadas</h2><div class="dictionary-resource"><span class="pdf-icon" aria-hidden="true">📕</span><div style="flex:1"><strong>Compendio del Diccionario Teológico del Nuevo Testamento</strong><p>Documento PDF · Categoría: Teología bíblica</p></div><a class="btn" href="${pdf}" target="_blank" rel="noopener" style="text-decoration:none">Abrir PDF ↗</a></div></div>
+<div class="panel" style="margin-top:22px">
+<h2>Fuente experimental de consulta</h2>
+<p class="muted">Prueba de búsqueda dentro de «El Verdadero Diablo de la Biblia». Los resultados muestran fragmentos del documento; no forman parte del texto bíblico.</p>
+<input id="studySourceSearch" type="search" placeholder="Buscar una palabra o tema en el documento..." style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--border,#ddd);border-radius:10px">
+<div id="studySourceStatus" class="muted" style="margin-top:10px">Cargando documento de prueba…</div>
+<div id="studySourceResults" aria-live="polite"></div>
+<a class="btn" href="./prueba.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;text-decoration:none">Abrir documento completo ↗</a>
+</div>`;
+const sourceSearch=document.getElementById('studySourceSearch');
+const sourceStatus=document.getElementById('studySourceStatus');
+const sourceResults=document.getElementById('studySourceResults');
+let sourceParagraphs=[];
+const normalizeSearch=value=>value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+fetch('./prueba.html').then(response=>{if(!response.ok)throw new Error('Documento no disponible');return response.text();}).then(html=>{
+ const parsed=new DOMParser().parseFromString(html,'text/html');
+ const source=parsed.querySelector('.texto');
+ if(!source)throw new Error('No se encontró el texto del documento');
+ sourceParagraphs=source.innerText.split(/\\n+/).map(line=>line.trim()).filter(line=>line.length>35);
+ sourceStatus.textContent='Documento cargado para la prueba. Escribí una palabra o tema.';
+}).catch(()=>{sourceStatus.textContent='No se pudo cargar el documento. Podés abrirlo desde el enlace.';});
+sourceSearch.addEventListener('input',()=>{
+ const query=sourceSearch.value.trim();
+ sourceResults.innerHTML='';
+ if(query.length<2){sourceStatus.textContent='Escribí al menos 2 caracteres para buscar.';return;}
+ const needle=normalizeSearch(query);
+ const found=sourceParagraphs.map(line=>({line,index:normalizeSearch(line).indexOf(needle)})).filter(item=>item.index>=0).slice(0,15);
+ sourceStatus.textContent=found.length?found.length+' coincidencias mostradas (máximo 15).':'No se encontraron coincidencias en el documento.';
+ sourceResults.innerHTML=found.map(item=>{
+  const start=Math.max(0,item.index-110),end=Math.min(item.line.length,item.index+needle.length+180);
+  return '<article class="panel" style="margin-top:10px"><p>'+escapeHtml((start?'…':'')+item.line.slice(start,end)+(end<item.line.length?'…':''))+'</p></article>';
+ }).join('');
+});
 const search=document.getElementById('dictionarySearch');
 let dictionaryEntries=[];
 search.addEventListener('input',()=>{
