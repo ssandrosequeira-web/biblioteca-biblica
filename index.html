@@ -21,7 +21,6 @@
 <button onclick="show('Arqueología e historia',this)">🏺 Arqueología e historia</button>
 <button onclick="show('Mapas y geografía',this)">🗺️ Mapas y geografía</button>
 <button onclick="show('Cronología de la Biblia',this)">📅 Cronología de la Biblia</button>
-<a class="menu-link" href="prueba.html">📄 El Verdadero Diablo de la Biblia</a>
 
 <button onclick="show('Enciclopedias y documentos',this)">📜 Enciclopedias y documentos</button>
 <button onclick="show('Teología y filosofía',this)">🏛️ Teología y filosofía</button>
@@ -287,11 +286,6 @@ function renderBible(){document.getElementById('content').innerHTML=
 '<p class="muted">Consultas complementarias para profundizar el estudio del pasaje seleccionado.</p>'+
 '<div class="panel" style="margin-top:12px;padding:14px">'+
 '<strong>Consultar documento de estudio</strong>'+
-'<p class="muted" style="margin:7px 0 10px">Herramienta experimental para buscar palabras o temas en «El Verdadero Diablo de la Biblia». Sus resultados se muestran separados del texto bíblico.</p>'+
-'<input id="studyDocSearch" type="search" placeholder="Buscar en el documento de estudio..." style="width:100%;box-sizing:border-box">'+
-'<div id="studyDocStatus" class="muted" style="margin-top:9px">Cargando documento…</div>'+
-'<div id="studyDocResults" aria-live="polite"></div>'+
-'<a class="btn" href="./prueba.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;text-decoration:none">Abrir documento completo ↗</a>'+
 '</div></div></aside></div>'
 document.getElementById('bookSelect').addEventListener('change',e=>{currentBook=e.target.value;currentChapter=1;fillChapters();loadChapter();});document.getElementById('chapterSelect').addEventListener('change',e=>{currentChapter=Number(e.target.value);loadChapter();});document.getElementById('versionSelect').addEventListener('change',()=>loadChapter());document.getElementById('verseSelect').addEventListener('change',e=>{const n=Number(e.target.value);if(n)selectAndScrollVerse(n);});document.getElementById('verseList').addEventListener('mouseup',()=>{const selection=window.getSelection();const term=selection?selection.toString().trim():'';const panel=document.getElementById('selectedDictionaryLookup');if(!panel||!term)return;const verseNode=selection.anchorNode&&selection.anchorNode.parentElement?selection.anchorNode.parentElement.closest('.verse'):null;if(!verseNode)return;const clean=term.replace(/\\s+/g,' ').trim();if(clean.length>0&&clean.length<=80){document.getElementById('dictionarySelectionTerm').textContent='Término seleccionado: '+clean;const button=document.getElementById('dictionaryLookupButton');button.disabled=false;button.onclick=()=>lookupSelectedDictionaryTerm(clean);}});fillChapters();loadChapter();}
 function fillChapters(){const b=books.find(x=>x[1]===currentBook);const s=document.getElementById('chapterSelect');if(!s)return;s.innerHTML=Array.from({length:b[2]},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===currentChapter?'selected':'')+'>'+('Capítulo '+(i+1))+'</option>').join('');}
@@ -299,42 +293,8 @@ function currentVersion(){return document.getElementById('versionSelect')?.value
 async function fetchChapter(book,chapter,version){const url='https://bible-api.com/data/'+encodeURIComponent(version)+'/'+encodeURIComponent(book)+'/'+chapter;const response=await fetch(url);if(!response.ok)throw new Error('No se pudo consultar la fuente bíblica (HTTP '+response.status+').');return await response.json();}
 async function loadChapter(){currentBook=document.getElementById('bookSelect').value;currentChapter=Number(document.getElementById('chapterSelect').value);const status=document.getElementById('readerStatus');status.textContent='Cargando el capítulo...';document.getElementById('verseList').innerHTML='';selectedVerse=null;document.getElementById('studyTools').classList.add('hidden');const verseFilter=document.getElementById('verseSelect');verseFilter.disabled=true;verseFilter.innerHTML='<option value="1">1</option>';if(currentVersion()==='cantera'){document.getElementById('chapterTitle').textContent='Cantera-Iglesias · '+books.find(b=>b[1]===currentBook)[0]+' '+currentChapter;document.getElementById('versionLabel').textContent='Sagrada Biblia: Cantera-Iglesias';status.classList.remove('hidden');status.textContent='La estructura del lector está integrada. El texto de esta edición todavía no se muestra aquí; se conserva el archivo original sin modificar mientras se aclaran los permisos de publicación.';return;}try{const data=await fetchChapter(currentBook,currentChapter,currentVersion());currentVerses=data.verses||[];if(!currentVerses.length)throw new Error('La fuente no devolvió versículos para esta consulta.');const book=books.find(b=>b[1]===currentBook);document.getElementById('chapterTitle').textContent=book[0]+' '+currentChapter;document.getElementById('versionLabel').textContent='Biblia: '+versions.find(v=>v[1]===currentVersion())[0];verseFilter.innerHTML=currentVerses.map(v=>'<option value="'+v.verse+'">'+v.verse+'</option>').join('');verseFilter.disabled=false;status.classList.add('hidden');document.getElementById('verseList').innerHTML=currentVerses.map(v=>'<div class="verse" data-number="'+v.verse+'" onclick="selectVerse('+v.verse+')"><sup>'+v.verse+'</sup>'+escapeHtml(v.text.trim())+'</div>').join('');}catch(e){status.classList.remove('hidden');status.textContent=e.message+' Revisá tu conexión o probá nuevamente más tarde.';}}
 function selectAndScrollVerse(number){selectVerse(number);const el=document.querySelector('.verse[data-number="'+number+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
-function selectVerse(number){selectedVerse=currentVerses.find(v=>v.verse===number);document.querySelectorAll('.verse').forEach(el=>el.classList.toggle('selected',Number(el.dataset.number)===number));const book=books.find(b=>b[1]===currentBook);const ref=book[0]+' '+currentChapter+':'+number;document.getElementById('studyTitle').textContent=ref;document.getElementById('studyText').textContent=selectedVerse.text.trim();document.getElementById('studyTools').classList.remove('hidden');loadStudyDocument();document.getElementById('studyDocSearch')?.addEventListener('input',searchStudyDocument);document.getElementById('selectedDictionaryLookup').classList.remove('hidden');document.getElementById('dictionarySelectionTerm').textContent='Marcá una palabra o expresión del versículo para consultarla.';document.getElementById('dictionaryLookupButton').disabled=true;document.getElementById('dictionaryLookupResult').textContent='';document.getElementById('noteText').value=localStorage.getItem('biblia-note-'+currentBook+'-'+currentChapter+'-'+number)||'';document.getElementById('noteStatus').textContent='';}
+function selectVerse(number){selectedVerse=currentVerses.find(v=>v.verse===number);document.querySelectorAll('.verse').forEach(el=>el.classList.toggle('selected',Number(el.dataset.number)===number));const book=books.find(b=>b[1]===currentBook);const ref=book[0]+' '+currentChapter+':'+number;document.getElementById('studyTitle').textContent=ref;document.getElementById('studyText').textContent=selectedVerse.text.trim();document.getElementById('studyTools').classList.remove('hidden');document.getElementById('selectedDictionaryLookup').classList.remove('hidden');document.getElementById('dictionarySelectionTerm').textContent='Marcá una palabra o expresión del versículo para consultarla.';document.getElementById('dictionaryLookupButton').disabled=true;document.getElementById('dictionaryLookupResult').textContent='';document.getElementById('noteText').value=localStorage.getItem('biblia-note-'+currentBook+'-'+currentChapter+'-'+number)||'';document.getElementById('noteStatus').textContent='';}
 async function lookupSelectedDictionaryTerm(term){const result=document.getElementById('dictionaryLookupResult');result.textContent='Buscando en el índice…';try{const response=await fetch('./diccionario-indice.json');if(!response.ok)throw new Error('No se pudo cargar el índice.');const data=await response.json();const q=term.toLocaleLowerCase('es');const entries=Array.isArray(data.entries)?data.entries:[];const found=entries.filter(entry=>[entry.term,...(entry.variants||[])].some(value=>String(value).toLocaleLowerCase('es')===q||String(value).toLocaleLowerCase('es').includes(q)));if(!found.length){result.textContent='Todavía no hay una entrada verificada para «'+term+'». El índice está pendiente de completar y revisar.';return;}result.innerHTML=found.slice(0,5).map(entry=>'<article style="padding:8px 0;border-top:1px solid #ddd"><strong>'+escapeHtml(entry.term)+'</strong><p>'+escapeHtml(entry.definition||'Definición pendiente de incorporar.')+'</p>'+(entry.reference?'<small>Referencia: '+escapeHtml(entry.reference)+'</small>':'')+'</article>').join('');}catch(error){result.textContent='No se pudo consultar el diccionario: '+error.message;}}
-let studyDocParagraphs=[];
-let studyDocLoaded=false;
-async function loadStudyDocument(){
- const status=document.getElementById('studyDocStatus');
- if(!status||studyDocLoaded)return;
- try{
-  const response=await fetch('./prueba.html');
-  if(!response.ok)throw new Error('Documento no disponible');
-  const html=await response.text();
-  const parsed=new DOMParser().parseFromString(html,'text/html');
-  const source=parsed.querySelector('.texto');
-  if(!source)throw new Error('No se encontró el texto del documento');
-  studyDocParagraphs=source.innerText.split(/\n+/).map(line=>line.trim()).filter(line=>line.length>25);
-  studyDocLoaded=true;
-  status.textContent='Documento cargado. Escribí una palabra o tema.';
- }catch(error){status.textContent='No se pudo cargar el documento. Podés abrirlo completo desde el enlace.';}
-}
-function searchStudyDocument(){
- const input=document.getElementById('studyDocSearch');
- const status=document.getElementById('studyDocStatus');
- const results=document.getElementById('studyDocResults');
- if(!input||!status||!results)return;
- const query=input.value.trim();
- results.innerHTML='';
- if(query.length<2){status.textContent='Escribí al menos 2 caracteres para buscar.';return;}
- const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const needle=normalize(query);
- const found=studyDocParagraphs.map(line=>({line,index:normalize(line).indexOf(needle)})).filter(item=>item.index>=0).slice(0,15);
- status.textContent=found.length?found.length+' coincidencias encontradas (máximo 15).':'No se encontraron coincidencias en el documento.';
- results.innerHTML=found.map(item=>{
-  const start=Math.max(0,item.index-100),end=Math.min(item.line.length,item.index+needle.length+160);
-  return '<article class="panel" style="margin-top:9px;padding:11px"><p class="muted">'+escapeHtml((start?'…':'')+item.line.slice(start,end)+(end<item.line.length?'…':''))+'</p></article>';
- }).join('');
-}
 function saveNote(){if(!selectedVerse)return;localStorage.setItem('biblia-note-'+currentBook+'-'+currentChapter+'-'+selectedVerse.verse,document.getElementById('noteText').value);document.getElementById('noteStatus').textContent='Anotación guardada en este dispositivo.';}
 function parseReference(raw){const text=raw.trim();const match=text.match(/^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?$/);if(!match)return null;const name=match[1].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const book=books.find(b=>b[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')===name||b[1].toLowerCase()===name);if(!book)return null;return {book:book[1],chapter:Number(match[2]),verse:match[3]?Number(match[3]):null,end:match[4]?Number(match[4]):null};}
 async function searchReference(){const input=document.getElementById('referenceInput')||document.getElementById('globalSearch');if(!input)return;const parsed=parseReference(input.value);if(!parsed){alert('Escribí una referencia reconocible, por ejemplo: Juan 3:16 o Salmos 23.');return;}currentBook=parsed.book;currentChapter=parsed.chapter;const b=books.find(x=>x[1]===currentBook);if(currentChapter<1||currentChapter>b[2]){alert('Ese capítulo no existe en el libro seleccionado.');return;}document.getElementById('bookSelect')&&(document.getElementById('bookSelect').value=currentBook);fillChapters();document.getElementById('chapterSelect')&&(document.getElementById('chapterSelect').value=String(currentChapter));await loadChapter();if(parsed.verse){if(parsed.end){for(let n=parsed.verse;n<=parsed.end;n++)selectVerse(n);}else selectVerse(parsed.verse);}}
