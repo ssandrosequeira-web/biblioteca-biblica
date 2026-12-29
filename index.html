@@ -131,28 +131,60 @@ input,select,.assistant-composer textarea{background:#FCFCF9;border-color:#DDE1D
 
 
 
-/* Ajuste de confort visual: fondo neutro cálido y verdes apagados */
-body,.layout{background:#F0F2ED;color:#343D38}
-aside{background:#F7F8F4;border-color:#DDE2DA}
-header,.card,.panel,.compare-col,.assistant-chat,.reader,.study-panel{background:#F8F9F5;border-color:#DDE2DA}
-header input,input,select,textarea,.assistant-composer textarea{background:#FBFCF8;border-color:#D8DED5;color:#343D38}
-h1,h2,h3,header strong,.brand{color:#35483E}
-.subtitle,.muted,.card p,.assistant-note{color:#68736B}
-.home-hero{background:linear-gradient(115deg,#F9FAF6 0%,#EEF1E9 100%);border-color:#DDE2DA}
-.reader{background:#F5F2E9;border-color:#DDD9CC;color:#343A34}
-.reader h2{color:#3E4B40;border-color:#D7D7C9}
-.reader .verse{color:#343A34}
-.reader .verse:hover{background:#EDEFE6}
-.reader .verse.selected{background:#E3E9DE;border-color:#AAB9A8}
-.study-panel{background:#F7F8F3;border-color:#DDE2DA;color:#35483E}
-.study-panel textarea{background:#FBFCF8;border-color:#D8DED5;color:#343D38}
-nav button,nav .menu-link{color:#59675E}
-nav button:hover,nav button.active,nav .menu-link:hover{background:#E7ECE4;color:#35483E}
-.btn,.assistant-msg.user,.assistant-composer button{background:#586F61}
-.btn:hover{background:#405849}
-.btn.secondary,.assistant-suggestion{background:#E7ECE4;color:#405849}
-.assistant-hero{background:linear-gradient(135deg,#405849,#718475)}
-.assistant-msg.bot,.status{background:#E9EEE6;color:#3E5145}
+/* Identidad visual nocturna: azul petróleo y acentos discretos */
+:root{
+  color-scheme:dark;
+  --bb-bg:#102D35;
+  --bb-panel:#183B43;
+  --bb-panel-soft:#1D4148;
+  --bb-reader:#203A40;
+  --bb-text:#E2DED1;
+  --bb-muted:#AFC0BD;
+  --bb-copper:#C08A5B;
+  --bb-gold:#D0B18A;
+  --bb-teal:#83B7B2;
+  --bb-blue:#91AFC8;
+  --bb-border:#365760;
+}
+html,body,.layout{background:var(--bb-bg)!important;color:var(--bb-text)!important}
+aside{background:#102D35!important;border-color:#294B54!important}
+header,.card,.panel,.compare-col,.assistant-chat,.study-panel{
+  background:var(--bb-panel)!important;color:var(--bb-text)!important;
+  border-color:var(--bb-border)!important;
+}
+header{box-shadow:0 5px 22px #071B20AA}
+h1,h2,h3,header strong,.brand{color:var(--bb-gold)!important}
+h1{ text-shadow:0 1px 12px #C08A5B22 }
+.subtitle,.muted,.card p,.assistant-note{color:var(--bb-muted)!important}
+.home-hero{background:linear-gradient(120deg,#183B43 0%,#23454A 55%,#29434A 100%)!important;border-color:#45636A!important}
+.reader{background:var(--bb-reader)!important;border-color:#53666A!important;color:var(--bb-text)!important}
+.reader h2{color:var(--bb-gold)!important;border-color:#60716B!important}
+.reader .verse{color:#E8E4D9!important}
+.reader .verse:hover{background:#315159!important}
+.reader .verse.selected{background:#365B60!important;border-color:var(--bb-copper)!important}
+.study-panel{background:#193B42!important;border-color:#49636A!important;color:var(--bb-text)!important}
+.study-panel textarea{background:#102D35!important;border-color:#49636A!important;color:var(--bb-text)!important}
+input,select,textarea,.assistant-composer textarea,header input{
+  background:#102D35!important;border-color:#45616A!important;color:var(--bb-text)!important;
+}
+input::placeholder,textarea::placeholder{color:#91A6A4!important}
+nav button,nav .menu-link{color:#C4D1CC!important}
+nav button:hover,nav button.active,nav .menu-link:hover{
+  background:#244850!important;color:#E5C49A!important;border-left:3px solid var(--bb-copper)!important;
+}
+.btn,.assistant-msg.user,.assistant-composer button{background:#426A68!important;color:#F4F0E6!important;border-color:#668B84!important}
+.btn:hover{background:#527C76!important}
+.btn.secondary,.assistant-suggestion{background:#294B52!important;color:#D6C6A9!important;border-color:#49636A!important}
+.assistant-hero{background:linear-gradient(135deg,#123640,#315E60)!important;color:#F0E9D9!important}
+.assistant-msg.bot,.status{background:#25474D!important;color:#E2DED1!important}
+.card,.panel,.study-panel,.compare-col{box-shadow:0 7px 22px #071B2033}
+.card h2,.card h3,.panel h2,.panel h3,.study-panel h2{color:#D0B18A!important}
+.card:nth-of-type(3n+1),.panel:nth-of-type(3n+1){border-top:2px solid #83B7B2!important}
+.card:nth-of-type(3n+2),.panel:nth-of-type(3n+2){border-top:2px solid #C08A5B!important}
+.card:nth-of-type(3n),.panel:nth-of-type(3n){border-top:2px solid #91AFC8!important}
+hr{border-color:#45616A!important}
+a{color:#9CCBC4}
+::selection{background:#527C76;color:#FFFFFF}
 
 </style>
 </head>
