@@ -82,6 +82,53 @@ footer{color:#9a9a96}
 .study-panel textarea{background:#FFFDF8;border-color:#D8C6A7;color:#30271F}
 @media(max-width:900px){.reader-layout{grid-template-columns:1fr}.study-panel{position:static}}
 @media(max-width:700px){.bible-filters{display:flex;flex-direction:column;align-items:stretch}.bible-filters label,.bible-filters select{width:100%}.reader{padding:19px}.reader h2{font-size:26px}.reader .verse{font-size:17px}}
+
+/* Paleta suave de lectura: neutros cálidos y verde salvia */
+:root{
+  --ink:#303B38;
+  --ink-soft:#626E68;
+  --blue:#52675D;
+  --blue-deep:#354B42;
+  --sand:#E5E8E1;
+  --sand-soft:#EEF0EA;
+  --paper:#F4F5F1;
+  --line:#E1E4DD;
+  --gold:#8B8064;
+}
+body,.layout{background:#F4F5F1;color:#303B38}
+aside{background:#F9FAF7;border-color:#E1E4DD}
+.brand{color:#354B42}
+.brand span{color:#8B8064}
+nav button,nav .menu-link{color:#59665F}
+nav button:hover,nav button.active,nav .menu-link:hover{background:#E9EDE6;color:#354B42}
+header{background:#FAFBF8;border-color:#E1E4DD}
+header strong,h1,h2,h3{color:#354B42}
+.subtitle,.muted,.card p{color:#68746D}
+.home-hero{background:linear-gradient(112deg,#FAFBF8 0%,#F1F3ED 100%);border-color:#E1E4DD}
+.home-hero:after{border-color:rgba(116,133,115,.16);box-shadow:0 0 0 22px rgba(116,133,115,.035),0 0 0 48px rgba(116,133,115,.02)}
+.home-eyebrow{color:#7D866F}
+.home-hero-note{border-color:#E1E4DD;color:#68746D}
+.card,.panel,.study-panel,.compare-col,.reader{border-color:#E1E4DD}
+.card .emoji{background:#EEF0EA}
+.btn{background:#52675D}
+.btn:hover{background:#354B42}
+.btn.secondary{background:#E9EDE6;color:#43564C}
+.reader{background:#F5F3EC;border-color:#E3E0D6;color:#343A34}
+.reader h2{color:#35463C;border-color:#D9D8CC}
+.version-label{color:#72796D}
+.reader .verse{color:#343A34}
+.reader .verse:hover{background:#ECEDE5}
+.reader .verse.selected{background:#E4E8DD;border-color:#AEBBAA}
+.reader .verse sup{color:#77816C}
+.study-panel{background:#F8F8F3;border-color:#E1E4DD;color:#35463C}
+.study-panel textarea{background:#FCFCF8;border-color:#DDE1D8;color:#303B38}
+input,select,.assistant-composer textarea{background:#FCFCF9;border-color:#DDE1D8;color:#303B38}
+.status{background:#EEF0EA;color:#52675D}
+.assistant-hero{background:linear-gradient(135deg,#354B42,#65796B)}
+.assistant-msg.bot{background:#EEF0EA;color:#303B38}
+.assistant-msg.user,.assistant-composer button{background:#52675D}
+.assistant-suggestion{background:#E9EDE6;color:#43564C}
+
 </style>
 </head>
 <body>
