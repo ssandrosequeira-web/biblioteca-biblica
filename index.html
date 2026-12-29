@@ -514,7 +514,7 @@ document.getElementById('content').innerHTML='<button class="btn secondary" oncl
 (async()=>{
 const target=document.getElementById('devotionalScripture');
 try{
-const match=d.ref.match(/^(.*)\\s(\\d+):(\\d+)(?:-(\\d+))?$/);
+const match=d.ref.match(/^(.*)\s(\d+):(\d+)(?:-(\d+))?$/);
 if(!match)throw new Error('No se pudo interpretar la referencia bíblica.');
 const book=books.find(b=>b[0].toLowerCase()===match[1].trim().toLowerCase());
 if(!book)throw new Error('No se encontró el libro bíblico correspondiente.');
