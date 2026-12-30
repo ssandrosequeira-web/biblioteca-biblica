@@ -186,6 +186,13 @@ hr{border-color:#45616A!important}
 a{color:#9CCBC4}
 ::selection{background:#527C76;color:#FFFFFF}
 
+
+/* Iconografía editorial de la portada */
+.card .emoji{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#204650,#17343D)!important;color:#D8BC91;border:1px solid #42616A;box-shadow:inset 0 1px 0 #FFFFFF12,0 5px 13px #06191F55;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.card .emoji svg{width:25px;height:25px;display:block;filter:drop-shadow(0 1px 2px #071B20)}
+.card:nth-child(3n+2) .emoji{color:#91BCB5;border-color:#426D6A;background:linear-gradient(145deg,#1C4B4C,#16383F)!important}
+.card:nth-child(3n) .emoji{color:#A9BDD0;border-color:#4B6577;background:linear-gradient(145deg,#29495A,#1A3945)!important}
+.card:hover .emoji{transform:translateY(-2px) rotate(-3deg);border-color:#C08A5B}
 </style>
 </head>
 <body>
@@ -219,18 +226,18 @@ a{color:#9CCBC4}
 <div class="home-hero-note">Textos · Historia · Arqueología · Teología</div>
 </section>
 <div class="grid">
-<div class="card" onclick="show('Biblia')"><div class="emoji">📖</div><h3>Biblia</h3><p>Lectura, búsqueda y comparación de traducciones.</p></div>
-<div class="card" onclick="show('Devocionales')"><div class="emoji">🙏</div><h3>Devocionales</h3><p>Lecturas, reflexiones y diario espiritual.</p></div>
-<div class="card" onclick="show('Diccionarios')"><div class="emoji">📚</div><h3>Diccionarios</h3><p>Hebreo, arameo, griego y conceptos.</p></div>
-<div class="card" onclick="show('Comentarios y eruditos')"><div class="emoji">✍️</div><h3>Comentarios y eruditos</h3><p>Estudios, autores y referencias académicas.</p></div>
-<div class="card" onclick="show('Arqueología e historia')"><div class="emoji">🏺</div><h3>Arqueología e historia</h3><p>Hallazgos, tablillas, manuscritos y civilizaciones.</p></div>
-<div class="card" onclick="show('Mapas y geografía')"><div class="emoji">🗺️</div><h3>Mapas y geografía</h3><p>Lugares, territorios y recorridos bíblicos.</p></div>
-<div class="card" onclick="show('Cronología de la Biblia')"><div class="emoji">📅</div><h3>Cronología de la Biblia</h3><p>Recorré la historia bíblica en una línea de tiempo horizontal.</p></div>
+<div class="card" onclick="show('Biblia')"><div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20M12 6h4"/></svg></div><h3>Biblia</h3><p>Lectura, búsqueda y comparación de traducciones.</p></div>
+<div class="card" onclick="show('Devocionales')"><div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-4.4-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 11c0 5.6-8 10-8 10z"/><path d="M8 12h2l1-2 2 4 1-2h2"/></svg></div><h3>Devocionales</h3><p>Lecturas, reflexiones y diario espiritual.</p></div>
+<div class="card" onclick="show('Diccionarios')"><div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M4 7h16M8 11h8M8 14h5"/></svg></div><h3>Diccionarios</h3><p>Hebreo, arameo, griego y conceptos.</p></div>
+<div class="card" onclick="show('Comentarios y eruditos')"><div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V21h1.5L19 7.5 16.5 5z"/><path d="m14.5 7 2.5 2.5M4 4h7M4 8h5"/></svg></div><h3>Comentarios y eruditos</h3><p>Estudios, autores y referencias académicas.</p></div>
+<div class="card" onclick="show('Arqueología e historia')"><div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 3-6 6.2-6 10a6 6 0 0 0 12 0c0-3.8-3.5-7-6-10z"/><path d="M9 15c.5 1.2 1.5 2 3 2"/></svg></div><h3>Arqueología e historia</h3><p>Hallazgos, tablillas, manuscritos y civilizaciones.</p></div>
+<div class="card" onclick="show('Mapas y geografía')"><div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 9-4 9 4-9 4z"/><path d="M3 6v12l9 4 9-4V6M12 10v12M7.5 4 16 8"/></svg></div><h3>Mapas y geografía</h3><p>Lugares, territorios y recorridos bíblicos.</p></div>
+<div class="card" onclick="show('Cronología de la Biblia')"><div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4M17 2v4M3 9h18M7 13h3M14 13h3M7 17h3"/></svg></div><h3>Cronología de la Biblia</h3><p>Recorré la historia bíblica en una línea de tiempo horizontal.</p></div>
 
-<div class="card" onclick="show('Enciclopedias y documentos')"><div class="emoji">📜</div><h3>Enciclopedias y documentos</h3><p>Fuentes históricas y material de consulta.</p></div>
-<div class="card" onclick="show('Teología y filosofía')"><div class="emoji">🏛️</div><h3>Teología y filosofía</h3><p>Doctrinas, autores y corrientes de pensamiento.</p></div>
-<div class="card" onclick="show('Mis investigaciones')"><div class="emoji">🔎</div><h3>Mis investigaciones</h3><p>Trabajos y proyectos personales.</p></div>
-<div class="card" onclick="show('Mis notas')"><div class="emoji">⭐</div><h3>Mis notas</h3><p>Tus apuntes y observaciones.</p></div>
+<div class="card" onclick="show('Enciclopedias y documentos')"><div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4M9 12h7M9 16h7"/></svg></div><h3>Enciclopedias y documentos</h3><p>Fuentes históricas y material de consulta.</p></div>
+<div class="card" onclick="show('Teología y filosofía')"><div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 18h14M6 18V9l6-4 6 4v9M9 18v-5h6v5M3 9h18"/></svg></div><h3>Teología y filosofía</h3><p>Doctrinas, autores y corrientes de pensamiento.</p></div>
+<div class="card" onclick="show('Mis investigaciones')"><div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5M10.5 8v5"/></svg></div><h3>Mis investigaciones</h3><p>Trabajos y proyectos personales.</p></div>
+<div class="card" onclick="show('Mis notas')"><div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div><h3>Mis notas</h3><p>Tus apuntes y observaciones.</p></div>
 </div>
 </div>
 <footer>Biblioteca personal de estudios · Lector bíblico en desarrollo</footer>
