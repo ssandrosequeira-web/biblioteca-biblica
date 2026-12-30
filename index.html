@@ -272,7 +272,7 @@ nav button span{display:inline-block}
 </nav>
 </aside>
 <main>
-<header><div><strong>Centro de estudios</strong><div style="color:#9299a4;font-size:13px;margin-top:5px">Biblioteca personal de investigación</div></div><input id="globalSearch" placeholder="Buscar en la biblioteca..." onkeydown="if(event.key==='Enter')searchReference()"></header>
+<header><div><strong>Centro de estudios</strong><div style="color:#9299a4;font-size:13px;margin-top:5px">Biblioteca personal de investigación</div></div><input id="globalSearch" type="search" placeholder="Buscar en toda la biblioteca..." aria-label="Buscar en toda la biblioteca" onkeydown="if(event.key==='Enter')searchSite()"></header>
 <div id="content">
 <section class="home-hero">
 <div class="home-eyebrow">CENTRO PERSONAL DE ESTUDIO</div>
@@ -971,6 +971,49 @@ result.innerHTML='<p class="muted">Coincidencias en el Compendio del Diccionario
 }
 function saveNote(){if(!selectedVerse)return;localStorage.setItem('biblia-note-'+currentBook+'-'+currentChapter+'-'+selectedVerse.verse,document.getElementById('noteText').value);document.getElementById('noteStatus').textContent='Anotación guardada en este dispositivo.';}
 function parseReference(raw){const text=raw.trim();const match=text.match(/^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?$/);if(!match)return null;const name=match[1].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const book=books.find(b=>b[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')===name||b[1].toLowerCase()===name);if(!book)return null;return {book:book[1],chapter:Number(match[2]),verse:match[3]?Number(match[3]):null,end:match[4]?Number(match[4]):null};}
+function normalizeSearchText(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function searchSite(){
+const input=document.getElementById('globalSearch'),query=(input&&input.value||'').trim();
+if(!query){alert('Escribí una palabra, tema, título o referencia para buscar en la biblioteca.');return;}
+const content=document.getElementById('content'),original=content.innerHTML;
+const sections=[
+{name:'Devocionales',render:renderDevotionals},
+{name:'Comentarios y eruditos',render:renderCommentaries},
+{name:'Arqueología e historia',render:renderArchaeology},
+{name:'Cronología de la Biblia',render:renderChronology},
+{name:'Mis notas',render:renderMyNotes},
+{name:'Diccionarios',text:'Hebreo bíblico. Griego koiné. Arameo bíblico. Raíces, alfabeto, palabras, términos y expresiones de los textos bíblicos. Diccionario teológico del Nuevo Testamento.'},
+{name:'Teología y filosofía',text:'Doctrina, interpretación, pensamiento cristiano, filosofía, ética, historia de las ideas.'},
+{name:'Enciclopedias y documentos',text:'Fuentes históricas, documentos antiguos, obras de referencia y textos para investigación.'}
+];
+const records=[];
+sections.forEach(section=>{
+let body=section.text||'';
+try{if(section.render){section.render();body=content.innerText||content.textContent||'';}}catch(error){}
+if(body.trim())records.push({section:section.name,text:body});
+});
+if(Array.isArray(devotionalEntries))devotionalEntries.forEach(d=>records.push({section:'Devocionales',text:[d.title,d.ref,d.theme,d.context,d.study,d.theology,d.connections,d.reflect,d.apply,d.prayer,d.confrontation].join(' ')}));
+content.innerHTML=original;
+const needle=normalizeSearchText(query),results=[];
+records.forEach(record=>{
+const normalized=normalizeSearchText(record.text),at=normalized.indexOf(needle);
+if(at<0)return;
+const start=Math.max(0,at-90),end=Math.min(record.text.length,at+query.length+145);
+const snippet=(start?'…':'')+record.text.slice(start,end).replace(/\s+/g,' ').trim()+(end<record.text.length?'…':'');
+if(!results.some(x=>x.section===record.section))results.push({section:record.section,snippet});
+});
+if(parseReference(query))results.unshift({section:'Biblia',snippet:'Abrir el lector bíblico en la referencia '+query+'.'});
+if(!results.length){content.innerHTML='<h1>Resultados de búsqueda</h1><p class="subtitle">No se encontraron coincidencias para «'+escapeHtml(query)+'» en los contenidos indexados de la biblioteca.</p><div class="panel"><p>Probá con otra palabra, una parte del título o un tema más general.</p></div>';return;}
+content.innerHTML='<h1>Resultados de búsqueda</h1><p class="subtitle">'+results.length+' sección(es) con coincidencias para «'+escapeHtml(query)+'».</p><div class="grid">'+results.map(r=>'<article class="card" role="button" tabindex="0" onclick="openGlobalSearchResult('+JSON.stringify(r.section)+','+JSON.stringify(query)+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \')openGlobalSearchResult('+JSON.stringify(r.section)+','+JSON.stringify(query)+')"><h3>'+escapeHtml(r.section)+'</h3><p>'+escapeHtml(r.snippet)+'</p><p style="color:var(--bb-gold)">Abrir sección →</p></article>').join('')+'</div>';
+}
+function openGlobalSearchResult(section,query){
+if(section==='Biblia'){renderBible();setTimeout(()=>{const field=document.getElementById('referenceInput')||document.getElementById('globalSearch');if(field){field.value=query;searchReference();}},0);return;}
+show(section);
+const content=document.getElementById('content'),notice=document.createElement('div');
+notice.className='panel';notice.style.margin='12px 0';
+notice.innerHTML='<strong>Resultado buscado: «'+escapeHtml(query)+'»</strong><p class="muted" style="margin:5px 0 0">Usá Ctrl + F para localizar la palabra dentro de esta sección.</p>';
+content.insertBefore(notice,content.firstChild);
+}
 async function searchReference(){const input=document.getElementById('referenceInput')||document.getElementById('globalSearch');if(!input)return;const parsed=parseReference(input.value);if(!parsed){alert('Escribí una referencia reconocible, por ejemplo: Juan 3:16 o Salmos 23.');return;}currentBook=parsed.book;currentChapter=parsed.chapter;const b=books.find(x=>x[1]===currentBook);if(currentChapter<1||currentChapter>b[2]){alert('Ese capítulo no existe en el libro seleccionado.');return;}document.getElementById('bookSelect')&&(document.getElementById('bookSelect').value=currentBook);fillChapters();document.getElementById('chapterSelect')&&(document.getElementById('chapterSelect').value=String(currentChapter));await loadChapter();if(parsed.verse){if(parsed.end){for(let n=parsed.verse;n<=parsed.end;n++)selectVerse(n);}else selectVerse(parsed.verse);}}
 function goToVerse(){const field=document.getElementById('verseSelect');const number=Number(field?.value);if(!Number.isInteger(number)||number<1){alert('Primero cargá un capítulo y seleccioná un versículo.');return;}const verse=currentVerses.find(v=>v.verse===number);if(!verse){alert('Ese versículo no está disponible en el capítulo cargado.');return;}selectVerse(number);const el=document.querySelector('.verse[data-number="'+number+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}</script>
 </body>
