@@ -230,6 +230,24 @@ nav button span{display:inline-block}
 .news-open-label{margin-top:5px;color:#9CCBC4;font-size:13px;font-weight:700}
 #newsArticleDetails{scroll-margin-top:18px}
 @media(max-width:620px){.news-feature-card{grid-template-columns:1fr}.news-feature-card>img{height:185px;min-height:0}.news-feature-copy{padding:18px}}
+
+/* Devocionales: mantener el pasaje y los paneles en la paleta nocturna */
+.devotional-scripture,.devotional-callout{
+  padding:12px;margin:0 0 12px;
+  background:var(--bb-reader)!important;
+  color:var(--bb-text)!important;
+  border:1px solid #45616A;border-radius:10px;
+  box-shadow:inset 3px 0 0 var(--bb-copper);
+}
+.devotional-scripture h3,.devotional-callout strong,
+.devotional-section h3{color:var(--bb-gold)!important}
+.devotional-scripture p,.devotional-callout p,
+.devotional-section p{color:var(--bb-text)!important}
+.devotional-scripture sup{color:var(--bb-gold)!important}
+.devotional-scripture .muted,.devotional-callout .muted{color:var(--bb-muted)!important}
+.devotional-section{padding:10px 0 11px;border-bottom:1px solid var(--bb-border)}
+.devotional-section h3{margin:0 0 5px;font-size:16px}
+.devotional-section p{line-height:1.72;white-space:pre-line;margin:0}
 </style>
 </head>
 <body>
@@ -805,8 +823,8 @@ function openDevotional(index){
 const d=devotionalEntries[index];
 if(!d)return;
 const done=localStorage.getItem('devotional-done-'+index)==='1';
-const section=(title,body)=>'<section style="padding:9px 0 10px;border-bottom:1px solid var(--line,#e8e1d8)"><h3 style="margin:0 0 4px;font-size:16px">'+title+'</h3><p style="line-height:1.72;white-space:pre-line;margin:0">'+escapeHtml(body)+'</p></section>';
-document.getElementById('content').innerHTML='<button class="btn secondary" onclick="renderDevotionals()">← Volver a devocionales</button><div style="max-width:900px;margin:14px auto"><div class="filter-heading" style="margin-bottom:4px">'+escapeHtml(d.theme)+'</div><h1 style="margin:0 0 5px">'+escapeHtml(d.title)+'</h1><p class="subtitle" style="margin:0 0 9px">Pasaje principal: '+escapeHtml(d.ref)+'</p><div style="padding:9px 12px;margin-bottom:12px;background:var(--panel,#f7f4ef);border-radius:8px"><strong>Antes de comenzar</strong><p style="line-height:1.65;margin:3px 0 0">Leé el pasaje completo. Observá quién habla, a quién se dirige, qué problema aborda y qué palabras o ideas se repiten.</p></div><section id="devotionalScripture" style="padding:12px;margin:0 0 12px;background:var(--panel,#f7f4ef);border-radius:8px"><h3 style="margin:0 0 8px;font-size:17px">Texto bíblico · Reina-Valera 1909</h3><p class="muted" style="margin:0">Cargando el pasaje…</p></section>'+section('1. Contexto histórico y literario',d.context)+section('2. Análisis y explicación del pasaje',d.study)+section('3. Confrontación de la Palabra',d.confrontation)+section('4. Enseñanza teológica',d.theology)+section('5. Textos que refuerzan la enseñanza',d.connections)+section('6. Examen personal y preguntas',d.reflect)+section('7. Aplicación práctica',d.apply)+section('8. Oración',d.prayer)+'<div style="margin-top:11px;padding:11px 12px;background:var(--panel,#f7f4ef);border-radius:8px"><strong>Para profundizar</strong><p class="muted" style="line-height:1.65;margin:4px 0 9px">Compará esta explicación con el texto bíblico en su contexto inmediato y con las referencias cruzadas. Distinguí lo que el pasaje afirma expresamente de las aplicaciones que hacemos para nuestra situación actual.</p><button class="btn" onclick="toggleDevotionalDone('+index+')">'+(done?'Marcar como pendiente':'Marcar estudio como leído')+'</button></div></div>';
+const section=(title,body)=>'<section class="devotional-section"><h3>'+title+'</h3><p style="line-height:1.72;white-space:pre-line;margin:0">'+escapeHtml(body)+'</p></section>';
+document.getElementById('content').innerHTML='<button class="btn secondary" onclick="renderDevotionals()">← Volver a devocionales</button><div style="max-width:900px;margin:14px auto"><div class="filter-heading" style="margin-bottom:4px">'+escapeHtml(d.theme)+'</div><h1 style="margin:0 0 5px">'+escapeHtml(d.title)+'</h1><p class="subtitle" style="margin:0 0 9px">Pasaje principal: '+escapeHtml(d.ref)+'</p><div class="devotional-callout devotional-intro"><strong>Antes de comenzar</strong><p style="line-height:1.65;margin:3px 0 0">Leé el pasaje completo. Observá quién habla, a quién se dirige, qué problema aborda y qué palabras o ideas se repiten.</p></div><section id="devotionalScripture" class="devotional-scripture"><h3 style="margin:0 0 8px;font-size:17px">Texto bíblico · Reina-Valera 1909</h3><p class="muted" style="margin:0">Cargando el pasaje…</p></section>'+section('1. Contexto histórico y literario',d.context)+section('2. Análisis y explicación del pasaje',d.study)+section('3. Confrontación de la Palabra',d.confrontation)+section('4. Enseñanza teológica',d.theology)+section('5. Textos que refuerzan la enseñanza',d.connections)+section('6. Examen personal y preguntas',d.reflect)+section('7. Aplicación práctica',d.apply)+section('8. Oración',d.prayer)+'<div class="devotional-callout devotional-deepening"><strong>Para profundizar</strong><p class="muted" style="line-height:1.65;margin:4px 0 9px">Compará esta explicación con el texto bíblico en su contexto inmediato y con las referencias cruzadas. Distinguí lo que el pasaje afirma expresamente de las aplicaciones que hacemos para nuestra situación actual.</p><button class="btn" onclick="toggleDevotionalDone('+index+')">'+(done?'Marcar como pendiente':'Marcar estudio como leído')+'</button></div></div>';
 (async()=>{
 const target=document.getElementById('devotionalScripture');
 try{
